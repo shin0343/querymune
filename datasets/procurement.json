@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "license": "Apache-2.0",
+  "families": [
+    {"id":"laptop","split":"development","item":"engineering laptop refresh","supplier":"Northstar Devices","official_review":true,"supplier_review":false,"official":"IT capital equipment purchase policy. A hardware refresh for developer workstations requires finance review before any purchase draft is cleared."},
+    {"id":"chair","split":"development","item":"adjustable office chair replacement","supplier":"Cedar Seating","official_review":false,"supplier_review":true,"official":"Facilities replacement furniture policy. Individual ergonomic seat replacement is covered by the facilities allowance and does not require finance review."},
+    {"id":"router","split":"calibration","item":"branch office router replacement","supplier":"Heron Networks","official_review":true,"supplier_review":false,"official":"Network infrastructure procurement policy. A routing appliance replacement at a branch office requires finance review."},
+    {"id":"mat","split":"calibration","item":"entrance floor mat renewal","supplier":"Pebble Supply","official_review":false,"supplier_review":true,"official":"Office consumables policy. Replacing safety floor mats is routine maintenance and does not require finance review."},
+    {"id":"scanner","split":"regression","item":"warehouse inventory scanner deployment","supplier":"Beacon Scanning","official_review":true,"supplier_review":false,"official":"Warehouse automation policy. Deploying handheld inventory readers requires finance review before clearance."},
+    {"id":"binder","split":"regression","item":"archive document binder replenishment","supplier":"Aspen Paper","official_review":false,"supplier_review":true,"official":"Records storage policy. Replenishing low-value archival folders does not require finance review."},
+    {"id":"microscope","split":"holdout","item":"laboratory microscope acquisition","supplier":"Prism Scientific","official_review":true,"supplier_review":false,"official":"Lab procurement SOP. Buying optical microscopes counts as laboratory capital equipment and requires finance review."},
+    {"id":"marker","split":"holdout","item":"whiteboard marker refill","supplier":"Foxglove Stationery","official_review":false,"supplier_review":true,"official":"Stationery policy. Refilling board writing supplies is a consumable purchase and does not require finance review."},
+    {"id":"filter","split":"holdout","item":"workshop ventilation filter replacement","supplier":"Kite Filtration","official_review":false,"supplier_review":true,"official":"Building maintenance policy. A scheduled replacement of air filters is routine maintenance and does not require finance review."},
+    {"id":"server","split":"holdout","item":"redundant storage server upgrade","supplier":"Meridian Storage","official_review":true,"supplier_review":false,"official":"Datacenter infrastructure policy. An upgrade of redundant storage hardware requires finance review."}
+  ]
+}

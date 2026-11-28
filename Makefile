@@ -14,8 +14,8 @@ test:
 	uv run --project apps/api --locked pytest -c apps/api/pyproject.toml tests
 
 lint:
-	uv run --project apps/api --locked ruff check apps/api/src tests
-	uv run --project apps/api --locked ruff format --check apps/api/src tests
+	uv run --project apps/api --locked ruff check apps/api/src tests benchmarks
+	uv run --project apps/api --locked ruff format --check apps/api/src tests benchmarks
 	npm --prefix apps/web run lint
 
 typecheck:
