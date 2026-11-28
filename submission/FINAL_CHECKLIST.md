@@ -6,8 +6,8 @@ The official deadline is December 7, 2026 at 14:00 PST / 17:00 EST. Check the su
 | --- | --- | --- |
 | Ready | Project title, short pitch, implementation, limitations and credits | [Devpost draft](DEVPOST.md) |
 | Ready | Working local demo and source | [Quickstart](../README.md) and [judge guide](JUDGE_GUIDE.md) |
-| Ready | Screenshots, cover, narrated recording and captions | [Assets](assets/) |
-| Ready | Evidence and code | [Report](../benchmarks/reports/report.md), [freeze](../benchmarks/reports/freeze.json) and [release manifest](RELEASE_MANIFEST.json) |
+| Ready | Screenshots, cover, narrated recording and captions | [Captions and final recording](phase10/) · [Screenshots](phase9/) |
+| Ready | Evidence and code | [Report](../docs/PHASE9_REPORT.md), [frozen cohort](../benchmarks/phase9/evidence/heldout/) and [candidate audit](../docs/handoffs/phase-10.md) |
 | Needs owner action | Registration, eligibility and contributor details | Confirm that the entrant qualifies and complete the actual Devpost fields. |
 | Needs owner action | Judge access to private source | Choose an authorized judge-access mechanism or a separately approved visibility change. Verify access from a signed-out session as applicable. |
 | Needs owner action | Video and image uploads | Upload the files and verify audience permissions and actual Devpost previews. |

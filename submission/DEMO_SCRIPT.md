@@ -1,4 +1,6 @@
-# Demo narration
+# Earlier demo narration
+
+The [release film](phase10/querymune-demo.mp4) uses the [Phase 10 English narration](phase10/narration.txt).
 
 Recorded Querymune Studio browser run. Approval is an explicitly labeled automated integration action. The viewer can reproduce the workflow with manual owner approval.
 

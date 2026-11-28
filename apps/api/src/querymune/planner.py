@@ -88,6 +88,14 @@ def decide(
     if not scoped and not profile.must_verify and profile.risk_limit < 0.7:
         scoped = front
     selected = min(scoped)[-1] if scoped else None
+    for _, _, plan in front:
+        if plan == selected:
+            continue
+        entry = next(option for option in alternatives if option["plan"]["id"] == plan.id)
+        if all(plan != candidate for _, _, candidate in scoped):
+            entry["rejected"].append("Outside the current request's retrieval scope.")
+        else:
+            entry["rejected"].append("Another eligible plan won on cost or the plan-ID tie-break.")
     return selected, {
         "profile": asdict(profile),
         "calibration": calibration_id,

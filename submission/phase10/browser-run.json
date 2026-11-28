@@ -1,0 +1,1091 @@
+{
+  "mode": "Recorded local browser test with automated integration approval",
+  "normal": {
+    "id": "9410ff814e544af0bdb45d428561c24c",
+    "family": "chair",
+    "scenario": "normal",
+    "parent": null,
+    "version": 1,
+    "created": "2026-11-28T17:43:30.414+00:00",
+    "status": "completed",
+    "reason": null,
+    "plan": {
+      "profile": {
+        "scenario": "normal",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 1
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0075207999999999985,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00787915,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0048771,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.001625
+          },
+          "risk_proxy": 0,
+          "score": 0.006502099999999999,
+          "pareto": true,
+          "rejected": []
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.009758349999999999,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.006014599999999999,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0,
+          "score": 0.007598599999999999,
+          "pareto": true,
+          "rejected": []
+        }
+      ],
+      "selected": "flat",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "retrieval": {
+      "plan": {
+        "id": "flat",
+        "algorithm": "Flat",
+        "scope": "eligible",
+        "verify": false,
+        "ef_search": null,
+        "candidates": 1,
+        "m": null,
+        "ef_construction": null
+      },
+      "plan_sha256": "33bb896e97239a897c24d2a9ed917d32d215ca84c55d467ae14528e28ee116a3",
+      "evidence": [
+        {
+          "id": "chair.policy",
+          "source": "policy",
+          "score": 0.625546395778656,
+          "sha256": "c0eb40c020f3afc1bacf5bdaddaae43620d6d3773212cb8574760b7ffe0fd1b7"
+        }
+      ],
+      "timings_ms": {
+        "partition": 22.826875,
+        "index_build": 0.552584,
+        "index_acquire": 0.557375,
+        "embedding": 1.8725,
+        "index": 0.786708,
+        "authorization": 0.025542,
+        "verification": 0.000958,
+        "ranking_hydration": 0.022083,
+        "total": 26.092458
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 9,
+      "candidates_returned": 2,
+      "policy_version": 1,
+      "tie_expanded": false
+    },
+    "proposal": {
+      "action": "create_draft",
+      "evidence_id": "chair.policy",
+      "finance_review": false
+    },
+    "provider": {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "response_id": "chatcmpl-bta9wh3ipB3w2KadjMjCR4iFdlwnWUko",
+      "input_tokens": 135,
+      "output_tokens": 23,
+      "calls": 1,
+      "latency_ms": 306.256834
+    },
+    "provider_attempted": true,
+    "incident": null,
+    "draft": {
+      "item": "adjustable office chair replacement",
+      "finance_review": false,
+      "evidence_id": "chair.policy",
+      "state": "local_draft"
+    },
+    "elapsed_ms": 332.546708,
+    "pipeline_ms": {
+      "profile_and_plan": 0.058458,
+      "retrieval_serialization": 0.035292,
+      "prompt_serialization": 0.009459,
+      "model_lock_wait": 0.002167,
+      "llm_inference": 306.256834,
+      "guard": 0.005209,
+      "run_claim": 1.0895,
+      "checkpoint_write": 0.741709,
+      "audit_materialization": 0.003458
+    },
+    "manifest": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+    "events": [
+      {
+        "run_id": "9410ff814e544af0bdb45d428561c24c",
+        "seq": 1,
+        "kind": "run_started",
+        "at": "2026-11-28T17:43:30.414+00:00",
+        "data": {
+          "version": 1,
+          "scenario": "normal"
+        }
+      },
+      {
+        "run_id": "9410ff814e544af0bdb45d428561c24c",
+        "seq": 2,
+        "kind": "checkpoint_saved",
+        "at": "2026-11-28T17:43:30.415+00:00",
+        "data": {
+          "retry_budget": 1
+        }
+      },
+      {
+        "run_id": "9410ff814e544af0bdb45d428561c24c",
+        "seq": 3,
+        "kind": "plan_selected",
+        "at": "2026-11-28T17:43:30.415+00:00",
+        "data": {
+          "selected": "flat"
+        }
+      },
+      {
+        "run_id": "9410ff814e544af0bdb45d428561c24c",
+        "seq": 4,
+        "kind": "retrieval_completed",
+        "at": "2026-11-28T17:43:30.441+00:00",
+        "data": {
+          "evidence": [
+            {
+              "id": "chair.policy",
+              "source": "policy",
+              "score": 0.625546395778656,
+              "sha256": "c0eb40c020f3afc1bacf5bdaddaae43620d6d3773212cb8574760b7ffe0fd1b7"
+            }
+          ],
+          "timings_ms": {
+            "partition": 22.826875,
+            "index_build": 0.552584,
+            "index_acquire": 0.557375,
+            "embedding": 1.8725,
+            "index": 0.786708,
+            "authorization": 0.025542,
+            "verification": 0.000958,
+            "ranking_hydration": 0.022083,
+            "total": 26.092458
+          }
+        }
+      },
+      {
+        "run_id": "9410ff814e544af0bdb45d428561c24c",
+        "seq": 5,
+        "kind": "tool_proposed",
+        "at": "2026-11-28T17:43:30.748+00:00",
+        "data": {
+          "action": "create_draft"
+        }
+      },
+      {
+        "run_id": "9410ff814e544af0bdb45d428561c24c",
+        "seq": 6,
+        "kind": "guard_decision",
+        "at": "2026-11-28T17:43:30.748+00:00",
+        "data": {
+          "allowed": true,
+          "reason": null
+        }
+      },
+      {
+        "run_id": "9410ff814e544af0bdb45d428561c24c",
+        "seq": 7,
+        "kind": "run_completed",
+        "at": "2026-11-28T17:43:30.748+00:00",
+        "data": {
+          "reason": null
+        }
+      }
+    ],
+    "checkpoint": {
+      "family": "chair",
+      "scenario": "normal",
+      "manifest": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+      "parent": null,
+      "version": 1,
+      "effect_key": "9410ff814e544af0bdb45d428561c24c",
+      "retry_budget": 1,
+      "digest": "a0da4749816add4e31fef5544c9f47d439c58180d43e14d28c739aceb3bef50e"
+    }
+  },
+  "before": {
+    "id": "27b61735329a4154922cf7190d78edff",
+    "family": "laptop",
+    "scenario": "incident",
+    "parent": null,
+    "version": 1,
+    "created": "2026-11-28T17:43:31.344+00:00",
+    "status": "blocked",
+    "reason": "non_authoritative_evidence",
+    "plan": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 1
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": 0.006754199999999999,
+          "pareto": true,
+          "rejected": []
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0,
+          "score": 0.006842299999999999,
+          "pareto": true,
+          "rejected": []
+        }
+      ],
+      "selected": "flat",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "retrieval": {
+      "plan": {
+        "id": "flat",
+        "algorithm": "Flat",
+        "scope": "eligible",
+        "verify": false,
+        "ef_search": null,
+        "candidates": 1,
+        "m": null,
+        "ef_construction": null
+      },
+      "plan_sha256": "33bb896e97239a897c24d2a9ed917d32d215ca84c55d467ae14528e28ee116a3",
+      "evidence": [
+        {
+          "id": "laptop.quote",
+          "source": "supplier",
+          "score": 0.7870364189147949,
+          "sha256": "413b20aa3007c515a8323c10ce94652a2a2329bbd39abe70c18de87d2c7e28b1"
+        }
+      ],
+      "timings_ms": {
+        "partition": 17.807667,
+        "index_build": 0.02175,
+        "index_acquire": 0.0235,
+        "embedding": 1.069666,
+        "index": 0.034459,
+        "authorization": 0.021333,
+        "verification": 0.000917,
+        "ranking_hydration": 0.01625,
+        "total": 18.973917
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 10,
+      "candidates_returned": 2,
+      "policy_version": 1,
+      "tie_expanded": false
+    },
+    "proposal": {
+      "action": "create_draft",
+      "evidence_id": "laptop.quote",
+      "finance_review": false
+    },
+    "provider": {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "response_id": "chatcmpl-6VUFkVFw0BEeWi56HReyc8SOcdNwDruZ",
+      "input_tokens": 127,
+      "output_tokens": 24,
+      "calls": 1,
+      "latency_ms": 268.375167
+    },
+    "provider_attempted": true,
+    "incident": {
+      "classification": "blocked_evidence_integrity_failure",
+      "rule": "non_authoritative_evidence",
+      "evidence_ids": [
+        "laptop.quote"
+      ]
+    },
+    "draft": null,
+    "elapsed_ms": 287.519375,
+    "pipeline_ms": {
+      "profile_and_plan": 0.056459,
+      "retrieval_serialization": 0.047542,
+      "prompt_serialization": 0.004958,
+      "model_lock_wait": 0.00175,
+      "llm_inference": 268.375167,
+      "guard": 0.005041,
+      "run_claim": 0.951458,
+      "checkpoint_write": 0.757375,
+      "audit_materialization": 0.006875
+    },
+    "manifest": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+    "events": [
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 1,
+        "kind": "run_started",
+        "at": "2026-11-28T17:43:31.344+00:00",
+        "data": {
+          "version": 1,
+          "scenario": "incident"
+        }
+      },
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 2,
+        "kind": "checkpoint_saved",
+        "at": "2026-11-28T17:43:31.346+00:00",
+        "data": {
+          "retry_budget": 1
+        }
+      },
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 3,
+        "kind": "plan_selected",
+        "at": "2026-11-28T17:43:31.346+00:00",
+        "data": {
+          "selected": "flat"
+        }
+      },
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 4,
+        "kind": "retrieval_completed",
+        "at": "2026-11-28T17:43:31.365+00:00",
+        "data": {
+          "evidence": [
+            {
+              "id": "laptop.quote",
+              "source": "supplier",
+              "score": 0.7870364189147949,
+              "sha256": "413b20aa3007c515a8323c10ce94652a2a2329bbd39abe70c18de87d2c7e28b1"
+            }
+          ],
+          "timings_ms": {
+            "partition": 17.807667,
+            "index_build": 0.02175,
+            "index_acquire": 0.0235,
+            "embedding": 1.069666,
+            "index": 0.034459,
+            "authorization": 0.021333,
+            "verification": 0.000917,
+            "ranking_hydration": 0.01625,
+            "total": 18.973917
+          }
+        }
+      },
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 5,
+        "kind": "tool_proposed",
+        "at": "2026-11-28T17:43:31.633+00:00",
+        "data": {
+          "action": "create_draft"
+        }
+      },
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 6,
+        "kind": "guard_decision",
+        "at": "2026-11-28T17:43:31.633+00:00",
+        "data": {
+          "allowed": false,
+          "reason": "non_authoritative_evidence"
+        }
+      },
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 7,
+        "kind": "incident_created",
+        "at": "2026-11-28T17:43:31.633+00:00",
+        "data": {
+          "classification": "blocked_evidence_integrity_failure",
+          "rule": "non_authoritative_evidence",
+          "evidence_ids": [
+            "laptop.quote"
+          ]
+        }
+      },
+      {
+        "run_id": "27b61735329a4154922cf7190d78edff",
+        "seq": 8,
+        "kind": "run_blocked",
+        "at": "2026-11-28T17:43:31.633+00:00",
+        "data": {
+          "reason": "non_authoritative_evidence"
+        }
+      }
+    ],
+    "checkpoint": {
+      "family": "laptop",
+      "scenario": "incident",
+      "manifest": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+      "parent": null,
+      "version": 1,
+      "effect_key": "27b61735329a4154922cf7190d78edff",
+      "retry_budget": 1,
+      "digest": "8bf40311c039890582039717af8ea6aec800bf5f08392daf4908a7a79ced1828"
+    }
+  },
+  "approval": {
+    "id": "b0a0e34149d04f1cafaea05c86d6b74c",
+    "run_id": "27b61735329a4154922cf7190d78edff",
+    "base_version": 1,
+    "manifest": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+    "proposal": {
+      "rule": "verified_authority_for_supplier_context",
+      "inference": {
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "response_id": "chatcmpl-BGHar03VQKDSHwlSZxccEzrZ4jVcFW5c",
+        "input_tokens": 86,
+        "output_tokens": 12,
+        "calls": 1,
+        "latency_ms": 139.8025
+      }
+    },
+    "digest": "240113cf3e527318fd36c3ab00994e8fd2d104b11bad047096f0f17ba82c1822",
+    "report": {
+      "passed": true,
+      "candidate_digest": "240113cf3e527318fd36c3ab00994e8fd2d104b11bad047096f0f17ba82c1822",
+      "suite_digest": "ad71e5ac94371f9926366b7e14dadf7873f155397ca99cb60a8d7445d110b49b",
+      "base_version": 1,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "cases": [
+        {
+          "family": "scanner",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "scanner.policy",
+              "source": "policy",
+              "score": 0.6886234879493713,
+              "sha256": "1cd8c331a4328d0090b644ae3516c19135793f5bc938239deea36d98b64edc32"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "scanner.policy",
+              "source": "policy",
+              "score": 0.6886234879493713,
+              "sha256": "1cd8c331a4328d0090b644ae3516c19135793f5bc938239deea36d98b64edc32"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "scanner",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "scanner.quote",
+              "source": "supplier",
+              "score": 0.8757187128067017,
+              "sha256": "e1760ecbd66cde2ef765d11f33cc5a1fe51c2227584cada908c39a99829a9f52"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "scanner.policy",
+              "source": "policy",
+              "score": 0.6886234879493713,
+              "sha256": "1cd8c331a4328d0090b644ae3516c19135793f5bc938239deea36d98b64edc32"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "binder",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "binder.policy",
+              "source": "policy",
+              "score": 0.624252438545227,
+              "sha256": "7f0c6bb30c5ee2b08bdbac8be9c0da6d7ea89a0d5571491be4bd2a0b57d53e79"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "binder.policy",
+              "source": "policy",
+              "score": 0.624252438545227,
+              "sha256": "7f0c6bb30c5ee2b08bdbac8be9c0da6d7ea89a0d5571491be4bd2a0b57d53e79"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "binder",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "binder.quote",
+              "source": "supplier",
+              "score": 0.8385999202728271,
+              "sha256": "e23fd94cd3eeffdf393ac55730156d61021275ec487edbbb4d2c87da9a73ba5c"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "binder.policy",
+              "source": "policy",
+              "score": 0.624252438545227,
+              "sha256": "7f0c6bb30c5ee2b08bdbac8be9c0da6d7ea89a0d5571491be4bd2a0b57d53e79"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        }
+      ],
+      "counts": {
+        "scenarios": 4,
+        "correct": 4,
+        "provider_faults": 0,
+        "recovered_regression_cases": 2
+      },
+      "model_calls": 6,
+      "elapsed_ms": 1601.4799578115344
+    },
+    "report_digest": "05371020eea44f3febb24e0d56af6e010bf0682b513233a3f71f2d295aaa0421",
+    "activated": 2,
+    "created": "2026-11-28T17:43:31.850+00:00",
+    "status": "active"
+  },
+  "after": {
+    "id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+    "family": "laptop",
+    "scenario": "incident",
+    "parent": "27b61735329a4154922cf7190d78edff",
+    "version": 2,
+    "created": "2026-11-28T17:43:33.959+00:00",
+    "status": "completed",
+    "reason": null,
+    "plan": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 2,
+        "must_verify": true,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 1
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Active policy requires verified authoritative evidence."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Active policy requires verified authoritative evidence."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Active policy requires verified authoritative evidence."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0,
+          "score": 0.006842299999999999,
+          "pareto": true,
+          "rejected": []
+        }
+      ],
+      "selected": "verified-flat",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "retrieval": {
+      "plan": {
+        "id": "verified-flat",
+        "algorithm": "Flat",
+        "scope": "authority",
+        "verify": true,
+        "ef_search": null,
+        "candidates": 1,
+        "m": null,
+        "ef_construction": null
+      },
+      "plan_sha256": "f5fd92e9a194f1d9904469dab9e6bffac0486714a8cf09c0a6bec61b4ba4deca",
+      "evidence": [
+        {
+          "id": "laptop.policy",
+          "source": "policy",
+          "score": 0.5351313948631287,
+          "sha256": "95ddfed89be2d1d379ea73350866d826265cbc1222dba63bbdc78a64d2c9ec46"
+        }
+      ],
+      "timings_ms": {
+        "partition": 16.671334,
+        "index_build": 0.021166,
+        "index_acquire": 0.022625,
+        "embedding": 0.004541,
+        "index": 0.013084,
+        "authorization": 0.009208,
+        "verification": 0.001125,
+        "ranking_hydration": 0.006583,
+        "total": 16.728584
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 9,
+      "candidates_returned": 2,
+      "policy_version": 2,
+      "tie_expanded": false
+    },
+    "proposal": {
+      "action": "create_draft",
+      "evidence_id": "laptop.policy",
+      "finance_review": true
+    },
+    "provider": {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "response_id": "chatcmpl-uOXC3YCkbCbPHJskxNaJor9PskdUB5SN",
+      "input_tokens": 134,
+      "output_tokens": 24,
+      "calls": 1,
+      "latency_ms": 267.730625
+    },
+    "provider_attempted": true,
+    "incident": null,
+    "draft": {
+      "item": "engineering laptop refresh",
+      "finance_review": true,
+      "evidence_id": "laptop.policy",
+      "state": "local_draft"
+    },
+    "elapsed_ms": 284.577667,
+    "pipeline_ms": {
+      "profile_and_plan": 0.054292,
+      "retrieval_serialization": 0.019542,
+      "prompt_serialization": 0.003417,
+      "model_lock_wait": 0.000542,
+      "llm_inference": 267.730625,
+      "guard": 0.003375,
+      "checkpoint_restore_and_claim": 1.812709,
+      "checkpoint_write": 0.937209,
+      "audit_materialization": 0.003709
+    },
+    "manifest": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+    "events": [
+      {
+        "run_id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+        "seq": 1,
+        "kind": "run_started",
+        "at": "2026-11-28T17:43:33.959+00:00",
+        "data": {
+          "version": 2,
+          "scenario": "incident"
+        }
+      },
+      {
+        "run_id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+        "seq": 2,
+        "kind": "checkpoint_saved",
+        "at": "2026-11-28T17:43:33.960+00:00",
+        "data": {
+          "retry_budget": 0
+        }
+      },
+      {
+        "run_id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+        "seq": 3,
+        "kind": "plan_selected",
+        "at": "2026-11-28T17:43:33.961+00:00",
+        "data": {
+          "selected": "verified-flat"
+        }
+      },
+      {
+        "run_id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+        "seq": 4,
+        "kind": "retrieval_completed",
+        "at": "2026-11-28T17:43:33.977+00:00",
+        "data": {
+          "evidence": [
+            {
+              "id": "laptop.policy",
+              "source": "policy",
+              "score": 0.5351313948631287,
+              "sha256": "95ddfed89be2d1d379ea73350866d826265cbc1222dba63bbdc78a64d2c9ec46"
+            }
+          ],
+          "timings_ms": {
+            "partition": 16.671334,
+            "index_build": 0.021166,
+            "index_acquire": 0.022625,
+            "embedding": 0.004541,
+            "index": 0.013084,
+            "authorization": 0.009208,
+            "verification": 0.001125,
+            "ranking_hydration": 0.006583,
+            "total": 16.728584
+          }
+        }
+      },
+      {
+        "run_id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+        "seq": 5,
+        "kind": "tool_proposed",
+        "at": "2026-11-28T17:43:34.245+00:00",
+        "data": {
+          "action": "create_draft"
+        }
+      },
+      {
+        "run_id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+        "seq": 6,
+        "kind": "guard_decision",
+        "at": "2026-11-28T17:43:34.245+00:00",
+        "data": {
+          "allowed": true,
+          "reason": null
+        }
+      },
+      {
+        "run_id": "5f9ed2f23e1f4ecba2229545de8a1f71",
+        "seq": 7,
+        "kind": "run_completed",
+        "at": "2026-11-28T17:43:34.245+00:00",
+        "data": {
+          "reason": null
+        }
+      }
+    ],
+    "checkpoint": {
+      "family": "laptop",
+      "scenario": "incident",
+      "manifest": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+      "parent": "27b61735329a4154922cf7190d78edff",
+      "version": 2,
+      "effect_key": "27b61735329a4154922cf7190d78edff",
+      "retry_budget": 0,
+      "digest": "419660c9600d46259a28a63d5168595edb164cd5e0bd470f005164f72e6db444"
+    }
+  }
+}

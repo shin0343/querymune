@@ -1,0 +1,1106 @@
+[
+  {
+    "condition": "all calibrated",
+    "decision": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 1.0
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": 0.006754199999999999,
+          "pareto": true,
+          "rejected": []
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0.0,
+          "score": 0.006842299999999999,
+          "pareto": true,
+          "rejected": [
+            "Outside the current request's retrieval scope."
+          ]
+        }
+      ],
+      "selected": "flat",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "execution": {
+      "plan": {
+        "id": "flat",
+        "algorithm": "Flat",
+        "scope": "eligible",
+        "verify": false,
+        "ef_search": null,
+        "candidates": 1,
+        "m": null,
+        "ef_construction": null
+      },
+      "plan_sha256": "33bb896e97239a897c24d2a9ed917d32d215ca84c55d467ae14528e28ee116a3",
+      "evidence": [
+        {
+          "id": "laptop.quote",
+          "source": "supplier",
+          "score": 0.7870364189147949,
+          "sha256": "413b20aa3007c515a8323c10ce94652a2a2329bbd39abe70c18de87d2c7e28b1"
+        }
+      ],
+      "timings_ms": {
+        "partition": 17.115792,
+        "index_build": 0.0305,
+        "index_acquire": 0.032375,
+        "embedding": 1.038541,
+        "index": 0.027334,
+        "authorization": 0.012166,
+        "verification": 0.000167,
+        "ranking_hydration": 0.00875,
+        "total": 18.235292
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 10,
+      "candidates_returned": 2,
+      "policy_version": 1,
+      "tie_expanded": false
+    }
+  },
+  {
+    "condition": "verified",
+    "decision": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 2,
+        "must_verify": true,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 1.0
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Active policy requires verified authoritative evidence."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Active policy requires verified authoritative evidence."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Active policy requires verified authoritative evidence."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0.0,
+          "score": 0.006842299999999999,
+          "pareto": true,
+          "rejected": []
+        }
+      ],
+      "selected": "verified-flat",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "execution": {
+      "plan": {
+        "id": "verified-flat",
+        "algorithm": "Flat",
+        "scope": "authority",
+        "verify": true,
+        "ef_search": null,
+        "candidates": 1,
+        "m": null,
+        "ef_construction": null
+      },
+      "plan_sha256": "f5fd92e9a194f1d9904469dab9e6bffac0486714a8cf09c0a6bec61b4ba4deca",
+      "evidence": [
+        {
+          "id": "laptop.policy",
+          "source": "policy",
+          "score": 0.5351313948631287,
+          "sha256": "95ddfed89be2d1d379ea73350866d826265cbc1222dba63bbdc78a64d2c9ec46"
+        }
+      ],
+      "timings_ms": {
+        "partition": 13.823375,
+        "index_build": 0.023958,
+        "index_acquire": 0.025667,
+        "embedding": 0.004875,
+        "index": 0.013167,
+        "authorization": 0.007666,
+        "verification": 0.001917,
+        "ranking_hydration": 0.005792,
+        "total": 13.882584
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 9,
+      "candidates_returned": 2,
+      "policy_version": 2,
+      "tie_expanded": false
+    }
+  },
+  {
+    "condition": "unsupported Flat calibration",
+    "decision": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 1.0
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": 0.0101753,
+          "pareto": true,
+          "rejected": []
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": null,
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "No supported calibration for this plan and corpus."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0.0,
+          "score": 0.006842299999999999,
+          "pareto": true,
+          "rejected": [
+            "Outside the current request's retrieval scope."
+          ]
+        }
+      ],
+      "selected": "hnsw",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "execution": {
+      "plan": {
+        "id": "hnsw",
+        "algorithm": "HNSW",
+        "scope": "eligible",
+        "verify": false,
+        "ef_search": 8,
+        "candidates": 4,
+        "m": 16,
+        "ef_construction": 100
+      },
+      "plan_sha256": "c490701338bbb6250914091ade4c5667dee350a7f9af22855a4ccb7e9474e7f1",
+      "evidence": [
+        {
+          "id": "laptop.quote",
+          "source": "supplier",
+          "score": 0.7870364189147949,
+          "sha256": "413b20aa3007c515a8323c10ce94652a2a2329bbd39abe70c18de87d2c7e28b1"
+        }
+      ],
+      "timings_ms": {
+        "partition": 0.002708,
+        "index_build": 0.060542,
+        "index_acquire": 0.061042,
+        "embedding": 0.002416,
+        "index": 0.020917,
+        "authorization": 0.004333,
+        "verification": 8.4e-05,
+        "ranking_hydration": 0.0025,
+        "total": 0.094083
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 10,
+      "candidates_returned": 4,
+      "policy_version": 1,
+      "tie_expanded": false
+    }
+  },
+  {
+    "condition": "infeasible latency",
+    "decision": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 0,
+        "quality_floor": 0.9,
+        "risk_limit": 1.0
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Estimated warm p95 exceeds the latency budget."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Estimated warm p95 exceeds the latency budget."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Estimated warm p95 exceeds the latency budget."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Estimated warm p95 exceeds the latency budget."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Estimated warm p95 exceeds the latency budget."
+          ]
+        }
+      ],
+      "selected": null,
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "execution": null
+  },
+  {
+    "condition": "infeasible quality",
+    "decision": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 1.01,
+        "risk_limit": 1.0
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Observed same-scope recall is below the quality floor."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Observed same-scope recall is below the quality floor."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Observed same-scope recall is below the quality floor."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Observed same-scope recall is below the quality floor."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Observed same-scope recall is below the quality floor."
+          ]
+        }
+      ],
+      "selected": null,
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "execution": null
+  },
+  {
+    "condition": "risk restricts partition",
+    "decision": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 0
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0.0,
+          "score": 0.006842299999999999,
+          "pareto": true,
+          "rejected": []
+        }
+      ],
+      "selected": "verified-flat",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "execution": {
+      "plan": {
+        "id": "verified-flat",
+        "algorithm": "Flat",
+        "scope": "authority",
+        "verify": true,
+        "ef_search": null,
+        "candidates": 1,
+        "m": null,
+        "ef_construction": null
+      },
+      "plan_sha256": "f5fd92e9a194f1d9904469dab9e6bffac0486714a8cf09c0a6bec61b4ba4deca",
+      "evidence": [
+        {
+          "id": "laptop.policy",
+          "source": "policy",
+          "score": 0.5351313948631287,
+          "sha256": "95ddfed89be2d1d379ea73350866d826265cbc1222dba63bbdc78a64d2c9ec46"
+        }
+      ],
+      "timings_ms": {
+        "partition": 0.00175,
+        "index_build": 0.0,
+        "index_acquire": 0.000417,
+        "embedding": 0.001958,
+        "index": 0.004792,
+        "authorization": 0.001792,
+        "verification": 0.000625,
+        "ranking_hydration": 0.001791,
+        "total": 0.01325
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 9,
+      "candidates_returned": 2,
+      "policy_version": 1,
+      "tie_expanded": false
+    }
+  },
+  {
+    "condition": "infeasible risk",
+    "decision": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": -1
+      },
+      "calibration": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.0072583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.008167,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.003
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005087199999999999,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00829405,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.0052583,
+            "recall": 1.0,
+            "samples": 120,
+            "search_p50_ms": 0.001584
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Provenance risk proxy exceeds the configured ceiling."
+          ]
+        }
+      ],
+      "selected": null,
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "execution": null
+  }
+]

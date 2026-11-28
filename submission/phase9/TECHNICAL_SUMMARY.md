@@ -12,6 +12,6 @@ The Phase 9 planner selects eligible Flat on the initial request because the sma
 | Warm retrieval, E vs tuned D | 0.0263 vs 0.0298 ms p95, 11.7% lower. The interval crosses zero, and the 30% goal was missed. |
 | Standalone 100K random vectors | HNSW 98.74% Recall@10 at 6.109 ms p95. Exact Flat 100% at 2.374 ms. |
 
-The ablation shows why the source rule matters. Adaptive operator choice alone still exposed the conflicting source. Verified fixed Flat matched the observed draft outcomes. Querymune uses measurement to choose whether verified or ordinary retrieval applies and documents the cost of policy validation separately. The prototype runs on a single local owner account using public model weights and performs SQLite-only writes.
+The ablation shows why the source rule matters. Adaptive operator choice alone still exposed the conflicting source. Verified fixed Flat matched the observed draft outcomes. The active policy determines whether verification is mandatory. Querymune uses calibration to choose an eligible physical operator and records the cost of policy validation separately. The prototype runs on a single local owner account using public model weights and performs SQLite-only writes.
 
 [Recall and latency](recall-latency.png) · [Scale at matched recall](scalability.png) · [Security and utility](security-utility.png) · [500-run report and reproduction](../../docs/PHASE9_REPORT.md)

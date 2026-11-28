@@ -1,4 +1,6 @@
-# Simulated judging
+# Historical simulated judging
+
+For the release candidate, use the [Phase 10 independent scores and reasons](../docs/handoffs/phase-10.md#independent-judging).
 
 Internal review of the recorded demo, code, raw evidence and copy. Scores are for prioritizing fixes.
 

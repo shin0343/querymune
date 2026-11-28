@@ -158,7 +158,7 @@ export default function PhaseNine({ data }: { data: PhaseNineEvidence }) {
         <div><dt>First incident validation</dt><dd>{ms(data.learning.validation_ms)} · {data.learning.validation_model_calls} calls</dd><small>{data.learning.validation_cases} expanded regression scenarios</small></div>
         <div><dt>Checkpoint recovery</dt><dd>{counts(data.recovery.success)} correct</dd><small>{data.recovery.attempted}/{data.recovery.assigned} conflicts qualified and were retried</small></div>
       </dl>
-      <p className="muted benchmark-note">Procurement is a synthetic semantic cohort. Vector scale tests use random vectors. Timing excludes one-time policy learning from steady-state comparisons.</p>
+      <p className="muted benchmark-note">Procurement is a synthetic semantic cohort. Vector scale tests use random vectors. Steady-state timings exclude policy learning. The paired 95% interval for the warm retrieval p95 reduction against always verifying is {data.p95_reduction_e_vs_d_paired95.map((v) => (v * 100).toFixed(1) + "%").join(" to ")}. It includes zero.</p>
     </section>
   );
 }

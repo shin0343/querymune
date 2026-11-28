@@ -11,5 +11,6 @@ export default defineConfig({
     reducedMotion: "reduce",
     launchOptions: { executablePath: process.env.QUERYMUNE_CHROMIUM_PATH },
     trace: "retain-on-failure",
+    video: process.env.QUERYMUNE_RECORD_VIDEO === "1" ? "on" : "off",
   },
 });

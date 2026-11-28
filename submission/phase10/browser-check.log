@@ -1,0 +1,13 @@
+
+> querymune-studio@0.1.0 test:e2e
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+(node:56424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/studio.spec.ts:13:1 › run real local inference, verify a candidate, and retry with a new physical plan (3.2s)
+  ✓  2 tests/studio.spec.ts:85:1 › mobile layout and an explicitly simulated unavailable result (154ms)
+
+  2 passed (3.7s)

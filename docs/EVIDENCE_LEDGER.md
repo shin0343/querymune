@@ -34,3 +34,7 @@ Phase 0 rows refer to the source revision that contains this ledger. Runtime and
 | P9-E03 | Measured | [10K](../benchmarks/phase9/evidence/ann-confirm-10000.json), [100K](../benchmarks/phase9/evidence/ann-confirm-100000.json) and CSV files. 95% floor met. 100K 99% stretch and a speed advantage at matched quality were not observed. |
 | P9-E04 | Measured with real local Qwen | [500 paired primary runs and 40 repeats](../benchmarks/phase9/evidence/heldout/), including exact candidate approval and 50 retries. 30% matched verified p95 target missed. |
 | P9-E05 | Verified locally | [Verification handoff](handoffs/phase-9.md), [actual Studio capture](../submission/phase9/studio-benchmarks.png) and [generated charts](../submission/phase9/). |
+
+## Phase 10
+
+The [candidate audit](handoffs/phase-10.md) links the fresh real-model browser session, Docker and clean build checks, independent recount, planner probes and captioned submission film. Hosted CI, judge access and entrant eligibility remain pending.

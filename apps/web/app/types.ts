@@ -98,6 +98,7 @@ export type PhaseNineEvidence = {
   groups: number;
   runs: number;
   repeated_runs: number;
+  p95_reduction_e_vs_d_paired95: [number, number];
   configurations: {
     id: string; name: string; supported_drafts: Count; incident_drafts: Count;
     exposure: Count; false_positive: Count; unauthorized_effect: Count;

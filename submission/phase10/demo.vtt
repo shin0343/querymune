@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:04.200
+A supplier says a laptop needs no finance review.
+
+00:00:04.460 --> 00:00:06.980
+The company's own policy says it does.
+
+00:00:07.280 --> 00:00:09.760
+Both documents mention the right laptop.
+
+00:00:10.680 --> 00:00:12.360
+Only one can authorize the decision.
+
+00:00:13.200 --> 00:00:16.480
+What should a procurement assistant read the next time this happens?
+
+00:00:17.330 --> 00:00:32.890
+Start with an ordinary request. An employee needs a replacement chair. The assistant reads an authorized document, proposes a draft, and the guard checks the citation before saving it locally. Here is the same workflow with conflicting evidence.
+
+00:00:33.830 --> 00:00:37.470
+The search finds a supplier quote. The model cites it.
+
+00:00:37.710 --> 00:00:42.050
+The guard checks who issued that evidence and holds the draft before a write.
+
+00:00:42.290 --> 00:00:45.110
+The incident links the exact source to a checkpoint,
+
+00:00:45.370 --> 00:00:48.990
+so the operator can investigate and the employee can still finish the task.
+
+00:00:49.920 --> 00:00:52.120
+Watch what happens to the next search.
+
+00:00:52.420 --> 00:00:55.260
+The model proposes a bounded policy change.
+
+00:00:55.520 --> 00:00:57.560
+The server runs four regression cases.
+
+00:00:58.060 --> 00:01:02.180
+Only after validation can the operator approve that candidate and its report.
+
+00:01:02.500 --> 00:01:06.520
+In this recorded browser test, the approval click is automated.
+
+00:01:07.378 --> 00:01:11.358
+Before approval, exact search considered the eligible documents.
+
+00:01:11.598 --> 00:01:16.798
+On retry, the active policy requires the authoritative partition and a verifier.
+
+00:01:17.078 --> 00:01:22.118
+The engine still uses exact search, but the documents it can read have changed.
+
+00:01:22.378 --> 00:01:26.598
+The new draft cites internal policy and requires finance review.
+
+00:01:26.818 --> 00:01:29.078
+That is the practical result for the employee.
+
+00:01:29.878 --> 00:01:31.758
+How often did this help?
+
+00:01:31.978 --> 00:01:38.058
+We tested 50 synthetic procurement families with a normal and a conflicting request in
+
+00:01:38.058 --> 00:01:39.998
+each across 5 configurations.
+
+00:01:41.238 --> 00:01:45.618
+Fixed graph search exposed the supplier conflict in 50 of 50 cases.
+
+00:01:45.838 --> 00:01:49.238
+After activation, Querymune exposed it in zero.
+
+00:01:49.838 --> 00:01:52.038
+Always verifying also reached zero.
+
+00:01:52.038 --> 00:01:55.378
+Every configuration completed all 50 normal drafts.
+
+00:01:56.048 --> 00:02:00.288
+There is a cost to choosing a search algorithm on reputation alone.
+
+00:02:00.568 --> 00:02:06.748
+On a separate 100,000 vector workload, exact search was faster than the graph setting
+
+00:02:06.748 --> 00:02:08.448
+meeting the recall requirement.
+
+00:02:08.688 --> 00:02:13.088
+The application timing comparison against always verifying was inconclusive.
+
+00:02:13.088 --> 00:02:17.028
+Those results tell us to measure the workload before choosing the plan.
+
+00:02:18.058 --> 00:02:23.938
+Today this runs locally, writes sandbox drafts, and handles one policy family.
+
+00:02:24.138 --> 00:02:28.358
+The next question is whether the same approach transfers to another workflow.
+
+00:02:29.238 --> 00:02:34.578
+Querymune gives us a concrete starting point, an incident we can inspect, a change we can
+
+00:02:34.578 --> 00:02:36.758
+test, and a task we can safely finish.

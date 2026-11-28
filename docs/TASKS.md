@@ -36,3 +36,5 @@ The [phase handoffs](handoffs/) record checks, measurement limits and owner-cont
 | P9-06 cohort, P9-07 baselines, P9-08 integrity | Measured, verified p95 target missed | [Method](PHASE9_METHOD.md) and paired rows |
 | P9-09 regression verification | Local verification | [Handoff](handoffs/phase-9.md) |
 | P9-10 Studio, P9-11 evidence package | Complete for local review | [Technical packet](../submission/phase9/TECHNICAL_SUMMARY.md) |
+
+Phase 10 P10-01 through P10-10 completed locally. External gates require owner action. [Independent audit and acceptance results](handoffs/phase-10.md)

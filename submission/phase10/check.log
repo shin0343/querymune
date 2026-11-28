@@ -1,0 +1,60 @@
+/Applications/Xcode.app/Contents/Developer/usr/bin/make test lint typecheck build
+uv run --project apps/api --locked pytest -c apps/api/pyproject.toml tests
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/sjh/Hackaton & Contest/query-mune/apps/api
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 13 items
+
+apps/api/test_health.py .                                                [  7%]
+apps/api/test_phase9.py ......                                           [ 53%]
+apps/api/test_workflow.py ......                                         [100%]
+
+============================== 13 passed in 0.26s ==============================
+uv run --project apps/api --locked ruff check apps/api/src tests benchmarks
+All checks passed!
+uv run --project apps/api --locked ruff format --check apps/api/src tests benchmarks
+23 files already formatted
+npm --prefix apps/web run lint
+
+> querymune-studio@0.1.0 lint
+> eslint .
+
+npm --prefix apps/web run typecheck
+
+> querymune-studio@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+npm --prefix apps/web run build
+
+> querymune-studio@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config took 4ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 514ms
+  Running TypeScript ...
+  Finished TypeScript in 650ms ...
+  Collecting page data using 6 workers ...
+  Generating static pages using 6 workers (0/4) ...
+  Generating static pages using 6 workers (1/4)
+  Generating static pages using 6 workers (2/4)
+  Generating static pages using 6 workers (3/4)
+✓ Generating static pages using 6 workers (4/4) in 200ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/studio/[...path]
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

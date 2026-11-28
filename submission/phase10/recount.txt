@@ -1,0 +1,11 @@
+Primary families, assignments and repeats: 50 500 40
+A Counter({'completed': 50, 'blocked': 50}) exposures, blocked proposals, incorrect writes: 50 50 0
+B Counter({'completed': 50, 'blocked': 50}) exposures, blocked proposals, incorrect writes: 50 50 0
+C Counter({'completed': 100}) exposures, blocked proposals, incorrect writes: 0 0 0
+D Counter({'completed': 100}) exposures, blocked proposals, incorrect writes: 0 0 0
+E Counter({'completed': 100}) exposures, blocked proposals, incorrect writes: 0 0 0
+original protected retrieval p95 0.03341605
+optimized protected retrieval p95 0.021923249999999995
+Validation reuse False 1506.3027911819518 {8}
+Validation reuse True 1163.2284170482308 {6}
+Studio payload matches the measurement export.

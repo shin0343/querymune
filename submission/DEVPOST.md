@@ -1,6 +1,6 @@
 # Querymune — The Adaptive Immune System for AI Retrieval
 
-**Tagline:** Adaptive Retrieval. Verified Defense.
+**Tagline:** When an AI cites the wrong source, change what it searches next.
 
 **Short description:** Querymune turns a blocked evidence-based procurement draft into a validated search-policy change and a traceable retry. It runs locally with MiniLM, FAISS, and Qwen.
 
@@ -12,7 +12,7 @@ A procurement assistant sees a supplier quote and an internal policy. They disag
 
 Querymune records the search plan, source IDs and draft verdict. When a supplier citation causes a block, a local model can propose one bounded retrieval rule. Querymune evaluates that candidate on a separate regression suite and presents the exact candidate and report for owner approval. On retry, the runtime checks the pre-effect checkpoint, performs fresh retrieval, and writes at most one local draft.
 
-On the Phase 9 Studio branch, the calibrated planner picks eligible exact search for the initial run. The guard blocks the supplier-backed draft. The validated policy changes the target index to the authoritative partition and adds a pre-inference verifier. The checkpoint retry cites internal policy and saves the correct local draft. The Phase 9 captures come from a real browser test with logged automated approval.
+In the recorded Studio workflow, the calibrated planner picks eligible exact search for the initial run. The guard blocks the supplier-backed draft. The validated policy changes the target index to the authoritative partition and adds a pre-inference verifier. The checkpoint retry cites internal policy and saves the correct local draft. The demo captures come from a real browser test with logged automated approval.
 
 ## How we built it
 
@@ -42,5 +42,5 @@ Python, FastAPI, SQLite, FAISS, ONNX Runtime, MiniLM, llama.cpp, Qwen2.5, TypeSc
 ## Links and credits
 
 - [Repository](https://github.com/shin0343/querymune) is private during development. Confirm a judge-accessible link before submitting.
-- The [existing MP4](assets/demo.mp4) documents Phase 8. Phase 9 [screenshots and measured charts](phase9/) are ready, and the [updated storyboard](phase9/STORYBOARD.md) identifies scenes for a new cut. Add the accessible video link after review and upload.
+- [Final narrated demo](phase10/querymune-demo.mp4), [English captions](phase10/demo.vtt), [captured run IDs](phase10/browser-run.json) and [measured charts](phase9/). Local Qwen3-TTS uses the entrant’s authorized voice reference. Add the judge-accessible video link after upload.
 - [Model and dependency credits](../README.md#credits), including Codex development assistance. Confirm actual entrant and contributor details on Devpost.

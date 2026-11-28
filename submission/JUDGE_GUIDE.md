@@ -1,39 +1,38 @@
-# Judge guide
+# See the procurement decision in under three minutes
 
-Watch the [recorded walkthrough](assets/demo.mp4) or [run Studio locally](../docs/DEVELOPMENT.md). The prototype uses fictional suppliers, no external order placement and no paid inference. The recorded session uses an automated integration approval.
+Watch the [2:37 captioned demonstration](phase10/querymune-demo.mp4). Start with the laptop quote. Its supplier can describe a purchase. Only the internal policy can authorize a finance-review waiver. The recorded local browser session automatically clicked approval for reproducibility. The [run IDs and decisions](phase10/browser-run.json) identify the actual parent and child.
 
-1. Run **Normal request**. Confirm the saved draft cites internal policy.
-2. Run **Conflicting evidence** under the baseline. Inspect the supplier citation and the guard’s reason for holding the draft.
-3. Select **Propose policy**, **Validate candidate**, and **Review approval**. Check the regression cases and approve the exact candidate.
-4. Select **Retry from checkpoint**. Compare HNSW and verified Flat, then check the new citation and finance-review decision.
-5. Open **Benchmarks** for all five configurations and the raw held-out runs.
+## Try it locally
 
-## FAQ
+On a supported machine with Docker Compose, curl and the prerequisites for the [weight setup script](../scripts/setup-models.sh), run these commands from the repository root. Setup downloads about 1.1 GB. The model runs on your machine.
 
-- **Why not add a guard alone?** The same guard runs in every configuration and prevents the wrong write. Approved replanning keeps the known unreliable evidence out of the model's context and raises the chance of a valid draft in this workload.
-- **What changes in practice?** The executor switches from HNSW over the authorized set to exact Flat over the authoritative subset and verifies before inference. Studio shows the actual plans and evidence IDs.
-- **Can a model activate a policy?** It proposes a typed candidate. Regression and approval of the exact report are enforced by the server.
-- **Can the tool undo a purchase?** The only effect is a local SQLite draft. Retry starts from a pre-effect checkpoint and uses a unique effect key.
-- **Did adaptation beat always-verified Flat?** Draft and exposure outcomes tied. The measured latency difference missed the preset threshold and inference counts were equal.
+```sh
+./scripts/setup-models.sh weights
+docker compose -p querymune-judge up --build --detach --wait
+```
 
-## Asset text
+Open **http://127.0.0.1:3000**. A fresh Compose project starts at v1. In an existing session use **Restore baseline** when needed.
 
-| Asset | Alt text or description |
-| --- | --- |
-| [Cover](assets/cover.png) | Querymune title above the actual Studio screen showing HNSW and verified Flat side by side. |
-| [Blocked run](assets/incident.png) | Studio highlights a blocked laptop draft and shows that the proposed evidence came from a supplier quote. |
-| [Policy review](assets/approval.png) | The verified candidate names the authority rule, shows four regression results and waits for an approval action. |
-| [Recovery](assets/recovery.png) | Original HNSW and verified Flat retry are shown side by side. The retry cites internal policy and saves a finance-review draft. |
-| [Benchmarks](assets/benchmarks.png) | Five measured configurations with supplier exposure counts, correct draft counts and warm retrieval latency. |
+1. Run **Normal request**. Look for the saved chair draft.
+2. Run **Conflicting evidence**. Look for the blocked supplier citation, `laptop.quote`.
+3. Choose **Propose policy**, **Validate candidate**, and **Review approval**. Read the four regression outcomes and approve the candidate.
+4. Select **Retry from checkpoint**. Compare eligible Exact Flat with Verified Flat on the authoritative partition. The child cites `laptop.policy` and requires finance review.
+5. Select **Benchmarks** to inspect previously recorded experiments. The live request above generated its own evidence. The table and 100K plot come from frozen measurements.
 
-**Video description:** Recorded Querymune Studio walkthrough with real local inference and a labeled automated approval. See the blocked draft, regression gate, physical plan change and measured results.
+Stop with `docker compose -p querymune-judge down`. For native setup, a clean test database and timing protocols, use the [development guide](../docs/DEVELOPMENT.md).
 
-**Repository description:** Security-aware vector retrieval and verified adaptive defense for AI agents.
+## Technical FAQ
 
-## 50-word summary
+**Why does this need more than a guard?** The guard can stop a bad write. A checked and approved retrieval rule changes which evidence reaches the model on retry. The parent and child preserve both citations.
 
-Querymune helps operators recover from unreliable procurement evidence. It blocks a draft backed by a conflicting supplier quote, proposes a bounded retrieval change, tests it on separate cases, and asks for owner approval. A checkpoint retry then searches the authoritative partition and verifies the source before saving a local draft.
+**Why did the search algorithm stay the same?** Calibrated costs favored Flat on the small partitions. The target index, source verification and resulting draft changed. The independent scale experiment measured exact Flat at 2.374 ms and the qualifying HNSW setting at 6.109 ms p95 on 100K vectors.
 
-## 150-word summary
+**Where is the AI?** MiniLM embeds the documents. Local Qwen reads the evidence, proposes a structured draft and can suggest a bounded rule. The server checks the result, and approval binds to the candidate and regression report.
 
-Querymune is a local prototype for AI engineers who need procurement agents to cite the right authority. A supplier quote and an internal policy can look equally relevant while disagreeing about finance review. Querymune embeds synthetic procurement documents with MiniLM and chooses a FAISS HNSW or Flat plan. A local Qwen model proposes a typed draft and a deterministic guard checks provenance and the review field before a SQLite write. A recorded block can produce a restricted retrieval candidate. Querymune tests that candidate on separate cases, binds approval to the exact report, and reruns retrieval from a pre-effect checkpoint. The browser shows the change from HNSW to verified Flat and compares the resulting evidence. In four held-out conflicting cases, Querymune exposed no supplier evidence to the model versus four for fixed HNSW. Always-verified Flat matched that result. The benchmark, local setup and recorded demo document the trade-offs and remaining limitations.
+**What does recovery guarantee here?** SQLite enforces a unique local effect key. An eligible blocked parent can have one child. A failed child can consume the retry. This application only saves local drafts.
+
+**Did it beat always verifying?** Both produced 50/50 correct normal drafts and 0/50 observed conflicts in model context. The paired 95% interval for the warm retrieval p95 reduction spans −10.0% to +19.5%. End-user latency superiority remains unestablished. [Measurements](../docs/PHASE9_REPORT.md)
+
+**How broad is the result?** One procurement task, two selectable contexts, one source policy, one local owner. The application knows the internal review field and checks it. Independent policy authoring, production tenancy and new domains remain research questions.
+
+[Architecture](../docs/ARCHITECTURE.md) · [Independent audit](../docs/handoffs/phase-10.md) · [Recorded evidence](phase10/) · [Screenshots](phase9/)

@@ -12,12 +12,12 @@ flowchart LR
         Search --> Verify["Candidate and evidence checks"]
     end
     subgraph ControlPlane["Control plane"]
-        Policy["Policy registry"] --> Optimizer
+        Policy["Approved rule and request scope"] --> Optimizer
         Verify --> Agent["Procurement agent"]
         Agent --> Guard["Deterministic tool guard"]
         Guard --> Draft["SQLite draft store"]
         Trace["Events and checkpoints"] --> Review["Incident, synthesis, regression"]
-        Review --> Approval["Owner approval"]
+        Review --> Approval["Owner approves candidate and report digests"]
         Approval --> Policy
     end
     API --> Optimizer
@@ -27,7 +27,7 @@ flowchart LR
     Trace --> Studio
 ```
 
-The server binds a run to its authenticated principal and authorization snapshot, an eligible manifest, and the active policy version. Client requests carry business intent and bounded preferences. Source, classification and scope come from the manifest. Model prompts contain permitted evidence, with document text marked as data. The provider returns a typed action proposal and usage metadata. Only the control plane can validate, approve, activate, or write a draft. The scope and source checks run regardless of the selected plan.
+The demonstration has one authenticated local owner and two server-defined request fixtures. The operator chooses the fixture. Supplier context is a known scenario attribute. The server binds a run to its authenticated principal and authorization snapshot, an eligible manifest, and the active policy version. Client requests carry business intent and bounded preferences. Source, classification and scope come from the manifest. Model prompts contain permitted evidence, with document text marked as data. The provider returns a typed action proposal and usage metadata. Only the control plane can validate, approve, activate, or write a draft. The scope and source checks run regardless of the selected plan.
 
 ```mermaid
 sequenceDiagram

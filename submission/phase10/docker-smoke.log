@@ -1,0 +1,18 @@
+ Network querymune-p10_default Created
+ Network querymune-p10_default Created
+ Container querymune-p10-studio-1 Creating
+ Container querymune-p10-studio-1 Created
+ Container querymune-p10-studio-1 Starting
+ Container querymune-p10-studio-1 Started
+ Container querymune-p10-studio-1 Waiting
+ Container querymune-p10-studio-1 Healthy
+{
+  "status": "completed",
+  "evidence": "chair.policy"
+}
+ Container querymune-p10-studio-1 Stopping
+ Container querymune-p10-studio-1 Stopped
+ Container querymune-p10-studio-1 Removing
+ Container querymune-p10-studio-1 Removed
+ Network querymune-p10_default Removing
+ Network querymune-p10_default Removed
