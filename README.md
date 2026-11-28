@@ -4,7 +4,7 @@
 
 Querymune helps an operator recover from a draft that cites the wrong authority. It records the evidence, checks a narrower retrieval policy on separate cases, and shows the physical search plan that runs after approval.
 
-[Phase 9 technical summary](submission/phase9/TECHNICAL_SUMMARY.md) · [Benchmark report](docs/PHASE9_REPORT.md) · [Watch the 2:37 demonstration](submission/phase10/querymune-demo.mp4) · [Judge quick-start](submission/JUDGE_GUIDE.md) · [Independent audit](docs/handoffs/phase-10.md)
+[Public recorded demo](https://querymune.pages.dev/) · [Submission archive](submission/devpost/) · [Phase 9 technical summary](submission/phase9/TECHNICAL_SUMMARY.md) · [Benchmark report](docs/PHASE9_REPORT.md) · [Watch the 2:37 demonstration](submission/phase10/querymune-demo.mp4) · [Judge quick-start](submission/JUDGE_GUIDE.md) · [Independent audit](docs/handoffs/phase-10.md)
 
 ![Phase 9 Studio with the recorded exact-to-verified scope transition](submission/phase9/studio-recovery.png)
 

@@ -1,0 +1,19 @@
+{
+  "headBranch": "main",
+  "headSha": "4857a6d2a37504131f2bd268b2f6818a1132b808",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/shin0343/querymune/actions/runs/46201429714",
+  "jobs": [
+    {
+      "name": "check",
+      "conclusion": "success",
+      "url": "https://github.com/shin0343/querymune/actions/runs/46201429714/job/141154271820"
+    },
+    {
+      "name": "docker-smoke",
+      "conclusion": "success",
+      "url": "https://github.com/shin0343/querymune/actions/runs/46201429714/job/141154272058"
+    }
+  ]
+}

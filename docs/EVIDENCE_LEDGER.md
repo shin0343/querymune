@@ -37,4 +37,4 @@ Phase 0 rows refer to the source revision that contains this ledger. Runtime and
 
 ## Phase 10
 
-The [candidate audit](handoffs/phase-10.md) links the fresh real-model browser session, Docker and clean build checks, independent recount, planner probes and captioned submission film. Hosted CI, judge access and entrant eligibility remain pending.
+The [candidate audit](handoffs/phase-10.md) links the fresh real-model browser session, Docker and clean build checks, independent recount, planner probes and captioned submission film. The [submission closeout](../submission/devpost/) records owner-reported completion and the successful hosted CI for the judging snapshot.

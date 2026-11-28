@@ -37,4 +37,4 @@ The [phase handoffs](handoffs/) record checks, measurement limits and owner-cont
 | P9-09 regression verification | Local verification | [Handoff](handoffs/phase-9.md) |
 | P9-10 Studio, P9-11 evidence package | Complete for local review | [Technical packet](../submission/phase9/TECHNICAL_SUMMARY.md) |
 
-Phase 10 P10-01 through P10-10 completed locally. External gates require owner action. [Independent audit and acceptance results](handoffs/phase-10.md)
+Phase 10 P10-01 through P10-10 completed locally. The owner reported completing the external submission. [Submission record](../submission/devpost/) [Independent audit and acceptance results](handoffs/phase-10.md)

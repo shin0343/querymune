@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch Querymune recover a procurement draft by changing the evidence its AI assistant can search.">
+  <meta property="og:title" content="Querymune | SLAY HACKS 2026">
+  <meta property="og:description" content="A recorded procurement demo with an inspectable policy change and retry.">
+  <title>Querymune | SLAY HACKS 2026 Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="/">Querymune</a>
+    <nav aria-label="Page">
+      <a href="#replay">Run replay</a>
+      <a href="#results">Results</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="event">SLAY HACKS 2026</p>
+        <h1 id="title">Who gets to waive finance review?</h1>
+        <p class="lede">A supplier quote conflicts with company policy. Querymune holds the draft, validates a stricter retrieval rule, and retries with authoritative evidence.</p>
+        <a class="cta" href="#replay">Inspect the recorded run</a>
+      </div>
+      <figure class="film">
+        <video controls playsinline preload="metadata" poster="/cover.jpg" aria-label="Querymune demonstration">
+          <source src="/querymune-demo.mp4" type="video/mp4">
+          <a href="/querymune-demo.mp4">Download the demonstration</a>
+        </video>
+        <figcaption><span>2 min 37 sec · English captions</span><a href="/querymune-demo.mp4" download>Download MP4</a></figcaption>
+      </figure>
+    </section>
+    <section id="replay" class="section" aria-labelledby="replay-title">
+      <div class="section-head">
+        <h2 id="replay-title">From blocked draft to safe retry</h2>
+        <p>Recorded local Studio run with real Qwen inference and automated test approval. Open each step to inspect its evidence.</p>
+      </div>
+      <div class="timeline">
+        <details open>
+          <summary><span>01</span> Hold the draft <strong class="hold">Blocked</strong></summary>
+          <div class="step">
+            <p>Exact Flat searched the eligible partition and returned the supplier quote. The guard held the draft before any write because the cited source lacked authority.</p>
+            <dl><div><dt>Documents searched</dt><dd>$before_count</dd></div><div><dt>Citation</dt><dd><code>$before_citation</code></dd></div><div><dt>Policy version</dt><dd>$before_version</dd></div></dl>
+          </div>
+        </details>
+        <details>
+          <summary><span>02</span> Validate and approve the rule <strong>Activated</strong></summary>
+          <div class="step">
+            <p>The server evaluated the candidate on separate regression cases and bound approval to the candidate and its report. The approved rule requires authoritative sources for supplier context.</p>
+            <dl><div><dt>Correct regression drafts</dt><dd>$validation</dd></div><div><dt>Activated version</dt><dd>$after_version</dd></div><div><dt>Approval</dt><dd>Automated test</dd></div></dl>
+          </div>
+        </details>
+        <details>
+          <summary><span>03</span> Retry from the checkpoint <strong>Saved locally</strong></summary>
+          <div class="step">
+            <p>Verified Flat searched the smaller authoritative partition and verified the source before inference. The child draft cited internal policy and required finance review.</p>
+            <dl><div><dt>Documents searched</dt><dd>$after_count</dd></div><div><dt>Citation</dt><dd><code>$after_citation</code></dd></div><div><dt>Finance review</dt><dd>Required</dd></div></dl>
+          </div>
+        </details>
+      </div>
+      <a class="evidence" href="/recorded-run.json" download>Download recorded evidence JSON</a>
+    </section>
+    <section id="results" class="section" aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title">What reached the model?</h2>
+        <p>$runs primary executions across $families held-out synthetic procurement families. The table shows two outcomes from the frozen evaluation.</p>
+      </div>
+      <div class="table-frame"><table>
+        <thead><tr><th scope="col">Configuration</th><th scope="col">Conflicting document exposed</th><th scope="col">Correct normal drafts</th></tr></thead>
+        <tbody>$rows</tbody>
+      </table></div>
+      <p class="limits">Each configuration used the same draft guard. Querymune recovered $recovery eligible checkpoints. The paired 95% interval for the warm retrieval p95 reduction versus always-verified Flat was $interval, which includes zero.</p>
+      <a class="evidence" href="/evaluation.json" download>Download frozen evaluation summary</a>
+    </section>
+  </main>
+  <footer class="wrap">Querymune · Public demo of a local, single-owner prototype</footer>
+</body>
+</html>
