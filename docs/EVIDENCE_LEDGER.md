@@ -24,3 +24,13 @@ Phase 0 rows refer to the source revision that contains this ledger. Runtime and
 | EVA-E02 | Measured | [Frozen 40-run evaluation](../benchmarks/reports/holdout.jsonl), [summary](../benchmarks/reports/summary.json) and [claims](../benchmarks/reports/claims.json). The prespecified latency target was missed. |
 | UI-E01 | Verified locally | [Browser trace and captures](../submission/assets/) and [Studio handoff](handoffs/phase-6.md). Approval uses an automated test session. |
 | SUB-E01 | Ready for owner review | [Submission packet](../submission/FINAL_CHECKLIST.md) and [release manifest](../submission/RELEASE_MANIFEST.json). Upload and receipt remain owner actions. |
+
+## Phase 9
+
+| ID | State | Reproducible evidence |
+| --- | --- | --- |
+| P9-E01 | Independently rerun | [Original](../benchmarks/phase9/evidence/original/), [audit](PHASE9_AUDIT.md). Exact 31.67% old scale recall and unstable original latency comparison. |
+| P9-E02 | Measured and tested | [Profiler](../benchmarks/phase9/profile_pipeline.py), [optimized stage profile](../benchmarks/phase9/evidence/optimized/profile.json), [paired validation ablation](../benchmarks/phase9/evidence/validation-ablation.json). |
+| P9-E03 | Measured | [10K](../benchmarks/phase9/evidence/ann-confirm-10000.json), [100K](../benchmarks/phase9/evidence/ann-confirm-100000.json) and CSV files. 95% floor met. 100K 99% stretch and a speed advantage at matched quality were not observed. |
+| P9-E04 | Measured with real local Qwen | [500 paired primary runs and 40 repeats](../benchmarks/phase9/evidence/heldout/), including exact candidate approval and 50 retries. 30% matched verified p95 target missed. |
+| P9-E05 | Verified locally | [Verification handoff](handoffs/phase-9.md), [actual Studio capture](../submission/phase9/studio-benchmarks.png) and [generated charts](../submission/phase9/). |

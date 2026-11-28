@@ -29,3 +29,13 @@ We compared five configurations across forty runs and four held-out synthetic pr
 ## 7. Takeaway
 
 The useful change is visible from beginning to end. The operator can start with a blocked draft, review the evidence, approve a measured policy change and see which physical search plan ran on the retry. The raw results, local model setup and browser checks ship with Querymune. The repository includes a quick guide for judges and a script that rebuilds the report from recorded measurements.
+
+## Phase 9 replacement narration
+
+The original sections above correspond to the existing Phase 8 video. For the proposed cut, replace the method and benchmark sections with this script.
+
+“Here, the calibrated planner picks exact Flat because this authorized partition is small. The draft guard holds the supplier-backed proposal. After the owner approves the exact regression report, Querymune searches an authoritative partition and verifies the source before inference. The retry saves the right draft once.”
+
+“Across 50 held-out conflicts, fixed HNSW passed supplier evidence to the model 50 times. Querymune and always verified Flat did so zero times. All five arms completed all 50 normal drafts. Querymune recovered all 50 eligible checkpoint retries. Our warm retrieval p95 was 11.7 percent lower than fixed verified, below our 30 percent goal. On separate 100K random vectors, tuned HNSW reached 98.74 percent recall at ten, but exact Flat was faster at matching quality.”
+
+[Phase 9 scene order and captured evidence](phase9/STORYBOARD.md)

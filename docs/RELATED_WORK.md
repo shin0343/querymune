@@ -12,3 +12,7 @@ Primary sources reviewed November 28, 2026. The comparison describes published c
 | MIRAGE | Adaptive guards for manipulated textual evidence in RAG | Adaptive RAG defenses already exist. Demonstrate a narrow contribution through versioned human approval, real physical plan changes and a traceable retry. [Paper](https://link.springer.com/article/10.1186/s42400-026-00678-0) |
 
 **Hypothesis.** Compared with fixed retrieval, verified replanning can reduce exposure or unsafe attempts in a frozen held-out procurement workload while sustaining utility and costing less in steady state than always-enhanced retrieval. Report the measured trade-offs and failure cases. The project makes no priority claim.
+
+## Phase 9 positioning
+
+The HNSW paper establishes the graph family, and FAISS provides effort controls and both exact and approximate implementations. Querymune's claim is integration of a bounded verified retrieval rule with measured physical candidate selection and auditable application effects. Quake studies adaptive ANN partitioning and recall under workload shifts at a different scale. This release uses small scoped partitions and independent random-vector kernel measurements to show the conditions under which exact search can be preferable. No priority or broad throughput claim follows. [HNSW paper](https://arxiv.org/abs/1603.09320) · [FAISS per-query parameters](https://github.com/facebookresearch/faiss/wiki/Setting-search-parameters-for-one-query) · [Quake](https://arxiv.org/abs/2506.03437)

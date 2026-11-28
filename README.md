@@ -4,11 +4,11 @@
 
 Querymune helps an operator recover from a draft that cites the wrong authority. It records the evidence, checks a narrower retrieval policy on separate cases, and shows the physical search plan that runs after approval.
 
-[Watch the recorded demo](submission/assets/demo.mp4) · [Judge quick guide](submission/JUDGE_GUIDE.md) · [Benchmark report](benchmarks/reports/report.md)
+[Phase 9 technical summary](submission/phase9/TECHNICAL_SUMMARY.md) · [Benchmark report](docs/PHASE9_REPORT.md) · [Phase 8 recording](submission/assets/demo.mp4)
 
-![Recorded Querymune Studio showing the blocked HNSW run and successful verified Flat retry](submission/assets/recovery.png)
+![Phase 9 Studio with the recorded exact-to-verified scope transition](submission/phase9/studio-recovery.png)
 
-In four held-out synthetic conflicts, fixed HNSW gave a supplier quote to the model four times and Querymune did so zero times. Both created four of four correct normal drafts. Always-verified Flat matched Querymune's draft and exposure outcomes. Model calls were equal and the latency target was missed. [Raw results and limitations](benchmarks/reports/report.md)
+Across 500 primary runs, tuned fixed HNSW passed supplier evidence to the model in 50/50 conflicting cases. Querymune and always-verified Flat each did so in 0/50, and all three completed 50/50 normal drafts. Querymune recovered 50/50 eligible checkpoints. Warm retrieval p95 was 11.7% lower than the tuned fixed verified arm, below the 30% goal, with a paired interval that crosses zero. On separate 100K random vectors, exact Flat beat HNSW at matched high recall. [Methods and limits](docs/PHASE9_METHOD.md)
 
 ## Run locally
 
@@ -21,7 +21,7 @@ make build
 ./scripts/run-local.sh
 ```
 
-Open [Studio](http://127.0.0.1:3000). Run **Conflicting evidence** and inspect the guard decision. Propose and validate the candidate, approve the exact report, then select **Retry from checkpoint** to compare HNSW and verified Flat. Use **Normal request** to inspect an ordinary saved draft. If a prior session has an active rule, select **Restore baseline** to replay the incident.
+Open [Studio](http://127.0.0.1:3000). Run **Conflicting evidence** and inspect the guard decision. Propose and validate the candidate, approve the exact report, then select **Retry from checkpoint** to compare eligible exact search with verified authoritative exact search. Use **Normal request** to inspect an ordinary saved draft. If a prior session has an active rule, select **Restore baseline** to replay the incident.
 
 For Docker, browser verification, complete benchmark commands and fresh sessions, see the [development guide](docs/DEVELOPMENT.md).
 
@@ -41,9 +41,9 @@ flowchart LR
     J --> B
 ```
 
-MiniLM embeds synthetic text. FAISS runs HNSW and Flat over server-authorized partitions. Qwen returns a typed proposal. The guard independently checks the source and review field before a local write. A verified policy can require a narrower partition and verification before inference. Policy activation and one-retry effect tracking use SQLite transactions. The recorded video labels its automated test approval. [Design and threat model](docs/ARCHITECTURE.md) · [Verification ledger](docs/EVIDENCE_LEDGER.md)
+MiniLM embeds synthetic text. FAISS runs HNSW and Flat over server-authorized partitions. Qwen returns a typed proposal. The guard independently checks the source and review field before a local write. A verified policy can require a narrower partition and verification before inference. Policy activation and one-retry effect tracking use SQLite transactions. The Phase 8 recording uses labeled automated test approval. Phase 9 Studio screenshots are separate measured artifacts. [Design and threat model](docs/ARCHITECTURE.md) · [Verification ledger](docs/EVIDENCE_LEDGER.md)
 
-This release is a single-owner local prototype. Evaluation uses four held-out synthetic families and a separate scale-only vector workload. There are no payment, messaging or order-placement effects. Approval and data are local to the workspace.
+This release is a single-owner local prototype. The expanded evaluation uses 50 held-out synthetic families. The 10K and 100K random-vector work measures engine throughput and fidelity separately. There are no payment, messaging or order-placement effects. Approval and data are local to the workspace.
 
 ## Credits
 

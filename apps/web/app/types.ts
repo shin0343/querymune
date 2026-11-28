@@ -7,16 +7,19 @@ export type Plan = {
   verify: boolean;
   ef_search: number | null;
   candidates: number;
+  m?: number | null;
+  ef_construction?: number | null;
 };
 
 export type Decision = {
   selected: string | null;
   calibration: string;
+  objective?: string;
   alternatives: {
     plan: Plan;
-    estimate: { p95_ms: number; recall: number; samples: number } | null;
+    estimate: { p95_ms: number; recall: number; samples: number; search_p50_ms?: number } | null;
     risk_proxy: number;
-    work_proxy: number;
+    pareto?: boolean;
     score: number | null;
     rejected: string[];
   }[];
@@ -30,6 +33,7 @@ export type Run = {
   status: "completed" | "blocked" | "abstained" | "failed";
   reason: string | null;
   elapsed_ms: number;
+  pipeline_ms?: Record<string, number>;
   plan: Decision;
   retrieval: {
     plan: Plan;
@@ -64,6 +68,7 @@ export type Policy = { version: number; rule: string; actor: string };
 
 export type Benchmark = {
   experiment_id?: string;
+  phase9?: PhaseNineEvidence;
   holdout?: { families: number; paired_cases: number; total_runs: number };
   limitations?: string;
   configurations: {
@@ -80,4 +85,33 @@ export type Benchmark = {
     failed: number;
     retrieval: { p95_ms: number | null; n: number };
   }[];
+};
+
+type Count = { count: number; n: number; wilson95: [number, number] | null };
+type Percentiles = { n: number; p50_ms: number | null; p95_ms: number | null };
+export type AnnPoint = {
+  config: string; recall: number; p95_ms: number; pareto: boolean; queries: number;
+  ef_search: number | null; build_ms: number; index_bytes: number;
+};
+export type PhaseNineEvidence = {
+  experiment_id: string;
+  groups: number;
+  runs: number;
+  repeated_runs: number;
+  configurations: {
+    id: string; name: string; supported_drafts: Count; incident_drafts: Count;
+    exposure: Count; false_positive: Count; unauthorized_effect: Count;
+    retrieval: Percentiles; end_to_end: Percentiles; model_calls: number;
+  }[];
+  recovery: { assigned: number; attempted: number; success: Count; latency: Percentiles };
+  learning: {
+    validation_ms: number; validation_cases: number;
+    validation_model_calls: number; synthesis_ms: number;
+  };
+  scales: { size: number; configurations: AnnPoint[] }[];
+  profiles: {
+    cold: { before: number; after: number };
+    warm: { before: number; after: number };
+    validation: { before: number; after: number; noReuse: number };
+  };
 };

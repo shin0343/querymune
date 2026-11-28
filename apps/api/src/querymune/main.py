@@ -164,10 +164,21 @@ def create_app(runtime: Runtime | None = None, owner_key: str | None = None) -> 
 
     @api.get("/api/v1/benchmarks/results", dependencies=[Depends(authenticate)])
     def benchmarks() -> dict:
-        try:
-            return json.loads((ROOT / "benchmarks/reports/summary.json").read_text())
-        except FileNotFoundError:
-            return {"configurations": []}
+        original = ROOT / "benchmarks/reports/summary.json"
+        phase9 = ROOT / "benchmarks/phase9/evidence/studio.json"
+        result = json.loads(original.read_text()) if original.is_file() else {"configurations": []}
+        if phase9.is_file():
+            result["phase9"] = json.loads(phase9.read_text())
+        return result
+
+    @api.get("/api/v1/benchmarks/phase9-raw", dependencies=[Depends(authenticate)])
+    def phase9_rows() -> FileResponse:
+        rows = ROOT / "benchmarks/phase9/evidence/heldout/holdout.jsonl"
+        if not rows.is_file():
+            raise HTTPException(404, "Phase 9 evaluation rows are unavailable.")
+        return FileResponse(
+            rows, media_type="application/x-ndjson", filename="phase9-holdout.jsonl"
+        )
 
     @api.get("/api/v1/benchmarks/raw", dependencies=[Depends(authenticate)])
     def benchmark_rows() -> FileResponse:

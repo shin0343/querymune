@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 type Context = { params: Promise<{ path: string[] }> };
 
 const routes = {
-  GET: /^(status|policies|runs\/[a-f0-9]{32}(\/events)?|benchmarks\/(results|raw))$/,
+  GET: /^(status|policies|runs\/[a-f0-9]{32}(\/events)?|benchmarks\/(results|raw|phase9-raw))$/,
   POST: /^(query\/plan|runs|runs\/[a-f0-9]{32}\/retry|incidents\/[a-f0-9]{32}\/candidates|policies\/([a-f0-9]{32}\/(validate|approve)|rollback))$/,
 };
 

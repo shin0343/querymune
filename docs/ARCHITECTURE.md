@@ -6,7 +6,9 @@ The release uses Next.js Studio, a server-side same-origin proxy, FastAPI, SQLit
 flowchart LR
     Studio["Studio"] --> API["FastAPI / server identity"]
     subgraph DataPlane["Data plane"]
-        Optimizer["Physical plan optimizer"] --> Search["Authorized FAISS partitions"]
+        Cal["Measured calibration and constraints"] --> Optimizer["Pareto physical planner"]
+        Optimizer --> Search["Scope-bound FAISS partitions"]
+        Assets["Immutable authorized index assets"] --> Search
         Search --> Verify["Candidate and evidence checks"]
     end
     subgraph ControlPlane["Control plane"]
@@ -48,3 +50,7 @@ sequenceDiagram
 ```
 
 A run progresses from accepted through planned, retrieved, proposed, guarded, and completed, blocked, abstained or failed. Emit redacted events with one run ID and a monotonically increasing per-run sequence. Retain event metadata, evidence references and digests in SQLite. The draft write and result event commit in one transaction. An applicable approved policy prunes the admissible source partitions and plan families, raises verification requirements and triggers new feasibility checks. Execution enforces the chosen partitions and mandatory checks. A retry creates a child run, reauthorizes and retrieves again from a safe checkpoint. See [policy lifecycle](POLICY_SPEC.md), [optimization](OPTIMIZER_SPEC.md), and [API contracts](API_CONTRACT.md).
+
+## Phase 9 execution boundaries
+
+The planner rejects candidates that lack measured support or violate current policy. For authorized sets with identical corpus membership, a process-bound asset registry shares immutable vector bytes and lazily creates the chosen kernel. Candidate-level family, scope, and verification checks run on every request. A new active policy loads its version through the transactional run claim. Trace records report the selected physical operator and its measured stages. Separate runtime calibration and frozen semantic evaluation preserve the small workload scope of the planner; the 100K vector experiment remains a kernel study. [Phase 9 report](PHASE9_REPORT.md)

@@ -26,3 +26,7 @@ C starts with the baseline source scope and can tighten it or require verificati
 Use monotonic wall time, fixed threads, recorded seeds and a dedicated machine where available. Start with five untimed warmups and at least 30 warm repetitions per configuration for isolated retrieval. Distinguish repeat timing precision from independent request diversity. Report counts and Wilson intervals for proportions and group-resampled paired bootstrap intervals for differences when support permits. Small samples remain descriptive. Split one-time policy learning and regression costs from steady-state requests. Preserve immutable raw rows, regenerate summaries, and link every published claim to files and denominators.
 
 See [dataset specification](DATASET_SPEC.md) for freeze and leakage controls. All targets are proposed.
+
+## Phase 9 extension
+
+The historical acceptance threshold and data are retained. Phase 9 use of 50 held-out synthetic families, independent scale seeds, paired uncertainty, actual request wall timing and preregistered thresholds is described separately. [Expanded method](PHASE9_METHOD.md) · [Report](PHASE9_REPORT.md)

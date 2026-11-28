@@ -35,18 +35,13 @@ Compose publishes only loopback port 3000, mounts model files read-only, and kee
 
 ## Evaluation
 
+The checked-in historical summaries can be regenerated without model inference. Phase 9 has a separate frozen cohort and independent random-vector trials.
+
 ```sh
 uv run --project apps/api --locked python benchmarks/evaluate.py summarize
+uv run --project apps/api --locked python benchmarks/phase9/evaluate.py summarize \
+  --output benchmarks/phase9/evidence/heldout
+python3 benchmarks/phase9/export.py
 ```
 
-To run a new experiment, keep `./scripts/run-local.sh` running, export keys from `.local/env`, and use a new output path and database. The source snapshot and existing raw report stay available for comparison.
-
-```sh
-set -a
-. ./.local/env
-set +a
-uv run --project apps/api --locked python benchmarks/evaluate.py run \
-  --output .local/new-experiment --db .local/new-experiment.sqlite3
-```
-
-The checked-in calibration is warm and host-specific. To generate fresh calibration, first make a separate working copy and run `uv run --project apps/api --locked python benchmarks/retrieval.py` there. Recalibration changes the experiment inputs, so preserve the original [freeze](../benchmarks/reports/freeze.json).
+Use the [Phase 9 handoff](handoffs/phase-9.md) for fresh runs, database isolation and calibration settings. Replaying the original live 40-run study requires the original code revision. The original evidence remains in `benchmarks/reports/`.

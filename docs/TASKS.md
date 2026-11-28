@@ -27,3 +27,12 @@ P0 is required for the prototype, P1 is optional, and P2 is post-event. A state 
 | SUB-01 | P0 | QA-01, owner eligibility and source-access decision | 1.5h | Submission package matches rules, access verified, owner can submit | Package ready; owner submission pending |
 
 The [phase handoffs](handoffs/) record checks, measurement limits and owner-controlled release actions.
+
+| Phase 9 ID | Status | Artifact |
+| --- | --- | --- |
+| P9-01 audit, P9-02 profiling | Complete | [Audit](PHASE9_AUDIT.md) and replay profiles |
+| P9-03 retrieval correctness and scale | Measured, 100K stretch missed | [Report](PHASE9_REPORT.md) and raw 10K/100K queries |
+| P9-04 planner, P9-05 efficiency | Implemented and measured | [Report](PHASE9_REPORT.md) and tests |
+| P9-06 cohort, P9-07 baselines, P9-08 integrity | Measured, verified p95 target missed | [Method](PHASE9_METHOD.md) and paired rows |
+| P9-09 regression verification | Local verification | [Handoff](handoffs/phase-9.md) |
+| P9-10 Studio, P9-11 evidence package | Complete for local review | [Technical packet](../submission/phase9/TECHNICAL_SUMMARY.md) |

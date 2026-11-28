@@ -45,7 +45,7 @@ test("run real local inference, verify a candidate, and retry with a new physica
   const retryResponse = page.waitForResponse((r) => r.url().endsWith("/retry"));
   await page.getByRole("button", { name: "Retry from checkpoint" }).click();
   await expect(page.getByText("Finance review required")).toBeVisible();
-  await expect(page.getByLabel("Physical plan comparison")).toContainText("HNSW");
+  await expect(page.getByLabel("Physical plan comparison")).toContainText("Exact Flat");
   await expect(page.getByLabel("Physical plan comparison")).toContainText("Verified Flat");
   await page.locator("#workbench").evaluate((node) => node.scrollIntoView());
   await capture(page, "04-recovery.png");
@@ -57,8 +57,18 @@ test("run real local inference, verify a candidate, and retry with a new physica
   await capture(page, "05-plan.png");
 
   await page.getByRole("link", { name: "Benchmarks", exact: true }).click();
-  await expect(page.getByRole("table").getByRole("row")).toHaveCount(6);
-  await expect(page.getByRole("link", { name: "Download raw runs" })).toBeVisible();
+  const phaseNine = page.getByRole("table", { name: "Phase 9 paired benchmark" });
+  await expect(phaseNine.getByRole("row")).toHaveCount(6);
+  const evidenceResponse = await page.request.get("/api/studio/benchmarks/results");
+  const { phase9 } = await evidenceResponse.json();
+  const observed = phase9.configurations.find((configuration: { id: string }) => configuration.id === "E");
+  await expect(phaseNine.getByRole("row").filter({ hasText: "Querymune" })).toContainText(
+    `${observed.exposure.count}/${observed.exposure.n}`,
+  );
+  await page.getByRole("combobox", { name: "Vector count" }).selectOption("100000");
+  await expect(page.getByRole("combobox", { name: "Vector count" })).toHaveValue("100000");
+  await expect(page.getByRole("link", { name: "Download Phase 9 raw runs" })).toBeVisible();
+
   await capture(page, "06-benchmarks.png");
 
   if (directory) {

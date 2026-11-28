@@ -1,0 +1,177 @@
+{
+  "pairs": 10,
+  "summary": {
+    "false": {
+      "p50_ms": 1506.3027911819518,
+      "model_calls": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "true": {
+      "p50_ms": 1163.2284170482308,
+      "model_calls": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "rows": [
+    {
+      "pair": 0,
+      "reuse": false,
+      "elapsed_ms": 1512.2306668199599,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 0,
+      "reuse": true,
+      "elapsed_ms": 1183.7614579126239,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 1,
+      "reuse": true,
+      "elapsed_ms": 1152.8764590620995,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 1,
+      "reuse": false,
+      "elapsed_ms": 1540.3727921657264,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 2,
+      "reuse": false,
+      "elapsed_ms": 1483.9467499405146,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 2,
+      "reuse": true,
+      "elapsed_ms": 1151.5547498129308,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 3,
+      "reuse": true,
+      "elapsed_ms": 1164.6489170379937,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 3,
+      "reuse": false,
+      "elapsed_ms": 1494.666582904756,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 4,
+      "reuse": false,
+      "elapsed_ms": 1507.4555831961334,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 4,
+      "reuse": true,
+      "elapsed_ms": 1160.5312079191208,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 5,
+      "reuse": true,
+      "elapsed_ms": 1161.1157916486263,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 5,
+      "reuse": false,
+      "elapsed_ms": 1505.138791166246,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 6,
+      "reuse": false,
+      "elapsed_ms": 1524.5463331229985,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 6,
+      "reuse": true,
+      "elapsed_ms": 1181.6057921387255,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 7,
+      "reuse": true,
+      "elapsed_ms": 1170.3237919136882,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 7,
+      "reuse": false,
+      "elapsed_ms": 1506.8536247126758,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 8,
+      "reuse": false,
+      "elapsed_ms": 1503.628958016634,
+      "model_calls": 8,
+      "passed": true
+    },
+    {
+      "pair": 8,
+      "reuse": true,
+      "elapsed_ms": 1166.559875011444,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 9,
+      "reuse": true,
+      "elapsed_ms": 1161.8079170584679,
+      "model_calls": 6,
+      "passed": true
+    },
+    {
+      "pair": 9,
+      "reuse": false,
+      "elapsed_ms": 1505.7519576512277,
+      "model_calls": 8,
+      "passed": true
+    }
+  ]
+}

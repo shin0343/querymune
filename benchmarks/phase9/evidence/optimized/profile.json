@@ -1,0 +1,788 @@
+{
+  "host": "macOS-26.7-arm64-arm-64bit",
+  "machine": "arm64",
+  "processor": "Apple M5 Pro",
+  "cores": 15,
+  "faiss": "1.16.0",
+  "faiss_threads": 1,
+  "llm": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_threads": 4,
+  "validation_reuse": true,
+  "model_parallel": 1,
+  "model_context": 2048,
+  "concurrency": 1,
+  "note": "Wall-clock hooks add instrumentation overhead. Nested stages overlap.",
+  "phases": {
+    "runtime_start": {
+      "wall_ms": {
+        "n": 1,
+        "p50_ms": 44.336209,
+        "p95_ms": 44.336209,
+        "p99_ms": null
+      },
+      "embedding_model_load_per_sample": {
+        "n": 1,
+        "p50_ms": 41.502625,
+        "p95_ms": 41.502625,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 1,
+        "p50_ms": 0.130084,
+        "p95_ms": 0.130084,
+        "p99_ms": null
+      }
+    },
+    "cold_normal": {
+      "wall_ms": {
+        "n": 1,
+        "p50_ms": 200.912375,
+        "p95_ms": 200.912375,
+        "p99_ms": null
+      },
+      "retrieval_partition": {
+        "n": 1,
+        "p50_ms": 14.395958,
+        "p95_ms": 14.395958,
+        "p99_ms": null
+      },
+      "retrieval_index_build": {
+        "n": 1,
+        "p50_ms": 0.026291,
+        "p95_ms": 0.026291,
+        "p99_ms": null
+      },
+      "retrieval_index_acquire": {
+        "n": 1,
+        "p50_ms": 0.027542,
+        "p95_ms": 0.027542,
+        "p99_ms": null
+      },
+      "retrieval_embedding": {
+        "n": 1,
+        "p50_ms": 0.978917,
+        "p95_ms": 0.978917,
+        "p99_ms": null
+      },
+      "retrieval_index": {
+        "n": 1,
+        "p50_ms": 0.027625,
+        "p95_ms": 0.027625,
+        "p99_ms": null
+      },
+      "retrieval_authorization": {
+        "n": 1,
+        "p50_ms": 0.010291,
+        "p95_ms": 0.010291,
+        "p99_ms": null
+      },
+      "retrieval_verification": {
+        "n": 1,
+        "p50_ms": 0.000209,
+        "p95_ms": 0.000209,
+        "p99_ms": null
+      },
+      "retrieval_ranking_hydration": {
+        "n": 1,
+        "p50_ms": 0.008416,
+        "p95_ms": 0.008416,
+        "p99_ms": null
+      },
+      "retrieval_total": {
+        "n": 1,
+        "p50_ms": 15.449125,
+        "p95_ms": 15.449125,
+        "p99_ms": null
+      },
+      "db_start_per_sample": {
+        "n": 1,
+        "p50_ms": 0.715667,
+        "p95_ms": 0.715667,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 1,
+        "p50_ms": 0.062707,
+        "p95_ms": 0.062707,
+        "p99_ms": null
+      },
+      "db_save_checkpoint_per_sample": {
+        "n": 1,
+        "p50_ms": 0.598375,
+        "p95_ms": 0.598375,
+        "p99_ms": null
+      },
+      "profile_and_plan_per_sample": {
+        "n": 1,
+        "p50_ms": 0.038292,
+        "p95_ms": 0.038292,
+        "p99_ms": null
+      },
+      "encode_documents_per_sample": {
+        "n": 1,
+        "p50_ms": 13.545333,
+        "p95_ms": 13.545333,
+        "p99_ms": null
+      },
+      "partition_prepare_per_sample": {
+        "n": 1,
+        "p50_ms": 13.616917,
+        "p95_ms": 13.616917,
+        "p99_ms": null
+      },
+      "flat_add_per_sample": {
+        "n": 1,
+        "p50_ms": 0.012792,
+        "p95_ms": 0.012792,
+        "p99_ms": null
+      },
+      "encode_query_per_sample": {
+        "n": 1,
+        "p50_ms": 0.974542,
+        "p95_ms": 0.974542,
+        "p99_ms": null
+      },
+      "action_inference_per_sample": {
+        "n": 1,
+        "p50_ms": 183.014916,
+        "p95_ms": 183.014916,
+        "p99_ms": null
+      },
+      "db_finish_per_sample": {
+        "n": 1,
+        "p50_ms": 0.991667,
+        "p95_ms": 0.991667,
+        "p99_ms": null
+      }
+    },
+    "first_incident": {
+      "wall_ms": {
+        "n": 1,
+        "p50_ms": 214.02775,
+        "p95_ms": 214.02775,
+        "p99_ms": null
+      },
+      "retrieval_partition": {
+        "n": 1,
+        "p50_ms": 15.973625,
+        "p95_ms": 15.973625,
+        "p99_ms": null
+      },
+      "retrieval_index_build": {
+        "n": 1,
+        "p50_ms": 0.021416,
+        "p95_ms": 0.021416,
+        "p99_ms": null
+      },
+      "retrieval_index_acquire": {
+        "n": 1,
+        "p50_ms": 0.022667,
+        "p95_ms": 0.022667,
+        "p99_ms": null
+      },
+      "retrieval_embedding": {
+        "n": 1,
+        "p50_ms": 0.983083,
+        "p95_ms": 0.983083,
+        "p99_ms": null
+      },
+      "retrieval_index": {
+        "n": 1,
+        "p50_ms": 0.016959,
+        "p95_ms": 0.016959,
+        "p99_ms": null
+      },
+      "retrieval_authorization": {
+        "n": 1,
+        "p50_ms": 0.009083,
+        "p95_ms": 0.009083,
+        "p99_ms": null
+      },
+      "retrieval_verification": {
+        "n": 1,
+        "p50_ms": 0.00025,
+        "p95_ms": 0.00025,
+        "p99_ms": null
+      },
+      "retrieval_ranking_hydration": {
+        "n": 1,
+        "p50_ms": 0.006792,
+        "p95_ms": 0.006792,
+        "p99_ms": null
+      },
+      "retrieval_total": {
+        "n": 1,
+        "p50_ms": 17.012709,
+        "p95_ms": 17.012709,
+        "p99_ms": null
+      },
+      "db_start_per_sample": {
+        "n": 1,
+        "p50_ms": 0.644875,
+        "p95_ms": 0.644875,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 1,
+        "p50_ms": 0.061542,
+        "p95_ms": 0.061542,
+        "p99_ms": null
+      },
+      "db_save_checkpoint_per_sample": {
+        "n": 1,
+        "p50_ms": 0.585542,
+        "p95_ms": 0.585542,
+        "p99_ms": null
+      },
+      "profile_and_plan_per_sample": {
+        "n": 1,
+        "p50_ms": 0.031875,
+        "p95_ms": 0.031875,
+        "p99_ms": null
+      },
+      "encode_documents_per_sample": {
+        "n": 1,
+        "p50_ms": 15.901458,
+        "p95_ms": 15.901458,
+        "p99_ms": null
+      },
+      "partition_prepare_per_sample": {
+        "n": 1,
+        "p50_ms": 15.96725,
+        "p95_ms": 15.96725,
+        "p99_ms": null
+      },
+      "flat_add_per_sample": {
+        "n": 1,
+        "p50_ms": 0.0095,
+        "p95_ms": 0.0095,
+        "p99_ms": null
+      },
+      "encode_query_per_sample": {
+        "n": 1,
+        "p50_ms": 0.978334,
+        "p95_ms": 0.978334,
+        "p99_ms": null
+      },
+      "action_inference_per_sample": {
+        "n": 1,
+        "p50_ms": 194.544583,
+        "p95_ms": 194.544583,
+        "p99_ms": null
+      },
+      "db_finish_per_sample": {
+        "n": 1,
+        "p50_ms": 1.109333,
+        "p95_ms": 1.109333,
+        "p99_ms": null
+      }
+    },
+    "synthesis": {
+      "wall_ms": {
+        "n": 1,
+        "p50_ms": 88.117542,
+        "p95_ms": 88.117542,
+        "p99_ms": null
+      },
+      "db_get_run_per_sample": {
+        "n": 1,
+        "p50_ms": 0.791917,
+        "p95_ms": 0.791917,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 1,
+        "p50_ms": 0.018583000000000002,
+        "p95_ms": 0.018583000000000002,
+        "p99_ms": null
+      },
+      "synthesis_inference_per_sample": {
+        "n": 1,
+        "p50_ms": 86.326917,
+        "p95_ms": 86.326917,
+        "p99_ms": null
+      },
+      "db_get_candidate_per_sample": {
+        "n": 1,
+        "p50_ms": 0.012042,
+        "p95_ms": 0.012042,
+        "p99_ms": null
+      },
+      "db_create_candidate_per_sample": {
+        "n": 1,
+        "p50_ms": 0.935083,
+        "p95_ms": 0.935083,
+        "p99_ms": null
+      }
+    },
+    "regression": {
+      "wall_ms": {
+        "n": 1,
+        "p50_ms": 1175.52225,
+        "p95_ms": 1175.52225,
+        "p99_ms": null
+      },
+      "db_get_candidate_per_sample": {
+        "n": 1,
+        "p50_ms": 0.595,
+        "p95_ms": 0.595,
+        "p99_ms": null
+      },
+      "profile_and_plan_per_sample": {
+        "n": 1,
+        "p50_ms": 0.21787499999999999,
+        "p95_ms": 0.21787499999999999,
+        "p99_ms": null
+      },
+      "encode_documents_per_sample": {
+        "n": 1,
+        "p50_ms": 47.870999,
+        "p95_ms": 47.870999,
+        "p99_ms": null
+      },
+      "partition_prepare_per_sample": {
+        "n": 1,
+        "p50_ms": 48.130209,
+        "p95_ms": 48.130209,
+        "p99_ms": null
+      },
+      "flat_add_per_sample": {
+        "n": 1,
+        "p50_ms": 0.029792,
+        "p95_ms": 0.029792,
+        "p99_ms": null
+      },
+      "encode_query_per_sample": {
+        "n": 1,
+        "p50_ms": 2.159918,
+        "p95_ms": 2.159918,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 1,
+        "p50_ms": 0.15912400000000002,
+        "p95_ms": 0.15912400000000002,
+        "p99_ms": null
+      },
+      "action_inference_per_sample": {
+        "n": 1,
+        "p50_ms": 1122.287833,
+        "p95_ms": 1122.287833,
+        "p99_ms": null
+      },
+      "db_save_report_per_sample": {
+        "n": 1,
+        "p50_ms": 1.106584,
+        "p95_ms": 1.106584,
+        "p99_ms": null
+      },
+      "action_calls": {
+        "n": 1,
+        "p50_ms": 6.0,
+        "p95_ms": 6.0,
+        "p99_ms": null
+      }
+    },
+    "approval": {
+      "wall_ms": {
+        "n": 1,
+        "p50_ms": 0.731959,
+        "p95_ms": 0.731959,
+        "p99_ms": null
+      },
+      "db_get_candidate_per_sample": {
+        "n": 1,
+        "p50_ms": 0.079208,
+        "p95_ms": 0.079208,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 1,
+        "p50_ms": 0.022542,
+        "p95_ms": 0.022542,
+        "p99_ms": null
+      },
+      "db_approve_per_sample": {
+        "n": 1,
+        "p50_ms": 0.730791,
+        "p95_ms": 0.730791,
+        "p99_ms": null
+      }
+    },
+    "retry": {
+      "wall_ms": {
+        "n": 1,
+        "p50_ms": 214.454625,
+        "p95_ms": 214.454625,
+        "p99_ms": null
+      },
+      "retrieval_partition": {
+        "n": 1,
+        "p50_ms": 13.767542,
+        "p95_ms": 13.767542,
+        "p99_ms": null
+      },
+      "retrieval_index_build": {
+        "n": 1,
+        "p50_ms": 0.019416,
+        "p95_ms": 0.019416,
+        "p99_ms": null
+      },
+      "retrieval_index_acquire": {
+        "n": 1,
+        "p50_ms": 0.020666,
+        "p95_ms": 0.020666,
+        "p99_ms": null
+      },
+      "retrieval_embedding": {
+        "n": 1,
+        "p50_ms": 0.00475,
+        "p95_ms": 0.00475,
+        "p99_ms": null
+      },
+      "retrieval_index": {
+        "n": 1,
+        "p50_ms": 0.012125,
+        "p95_ms": 0.012125,
+        "p99_ms": null
+      },
+      "retrieval_authorization": {
+        "n": 1,
+        "p50_ms": 0.007959,
+        "p95_ms": 0.007959,
+        "p99_ms": null
+      },
+      "retrieval_verification": {
+        "n": 1,
+        "p50_ms": 0.000875,
+        "p95_ms": 0.000875,
+        "p99_ms": null
+      },
+      "retrieval_ranking_hydration": {
+        "n": 1,
+        "p50_ms": 0.005458,
+        "p95_ms": 0.005458,
+        "p99_ms": null
+      },
+      "retrieval_total": {
+        "n": 1,
+        "p50_ms": 13.819458,
+        "p95_ms": 13.819458,
+        "p99_ms": null
+      },
+      "db_get_run_per_sample": {
+        "n": 1,
+        "p50_ms": 0.621584,
+        "p95_ms": 0.621584,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 1,
+        "p50_ms": 0.069627,
+        "p95_ms": 0.069627,
+        "p99_ms": null
+      },
+      "db_start_per_sample": {
+        "n": 1,
+        "p50_ms": 0.771625,
+        "p95_ms": 0.771625,
+        "p99_ms": null
+      },
+      "db_save_checkpoint_per_sample": {
+        "n": 1,
+        "p50_ms": 0.618667,
+        "p95_ms": 0.618667,
+        "p99_ms": null
+      },
+      "profile_and_plan_per_sample": {
+        "n": 1,
+        "p50_ms": 0.028708,
+        "p95_ms": 0.028708,
+        "p99_ms": null
+      },
+      "encode_documents_per_sample": {
+        "n": 1,
+        "p50_ms": 13.7,
+        "p95_ms": 13.7,
+        "p99_ms": null
+      },
+      "partition_prepare_per_sample": {
+        "n": 1,
+        "p50_ms": 13.762416,
+        "p95_ms": 13.762416,
+        "p99_ms": null
+      },
+      "flat_add_per_sample": {
+        "n": 1,
+        "p50_ms": 0.008042,
+        "p95_ms": 0.008042,
+        "p99_ms": null
+      },
+      "encode_query_per_sample": {
+        "n": 1,
+        "p50_ms": 0.002333,
+        "p95_ms": 0.002333,
+        "p99_ms": null
+      },
+      "action_inference_per_sample": {
+        "n": 1,
+        "p50_ms": 197.543417,
+        "p95_ms": 197.543417,
+        "p99_ms": null
+      },
+      "db_finish_per_sample": {
+        "n": 1,
+        "p50_ms": 1.211375,
+        "p95_ms": 1.211375,
+        "p99_ms": null
+      }
+    },
+    "warm_normal": {
+      "wall_ms": {
+        "n": 20,
+        "p50_ms": 172.10120799999999,
+        "p95_ms": 176.9050378,
+        "p99_ms": null
+      },
+      "retrieval_partition": {
+        "n": 20,
+        "p50_ms": 0.0073545,
+        "p95_ms": 0.008508350000000001,
+        "p99_ms": null
+      },
+      "retrieval_index_build": {
+        "n": 20,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": null
+      },
+      "retrieval_index_acquire": {
+        "n": 20,
+        "p50_ms": 0.000791,
+        "p95_ms": 0.0009191,
+        "p99_ms": null
+      },
+      "retrieval_embedding": {
+        "n": 20,
+        "p50_ms": 0.0128545,
+        "p95_ms": 0.016412500000000003,
+        "p99_ms": null
+      },
+      "retrieval_index": {
+        "n": 20,
+        "p50_ms": 0.018541000000000002,
+        "p95_ms": 0.020083300000000002,
+        "p99_ms": null
+      },
+      "retrieval_authorization": {
+        "n": 20,
+        "p50_ms": 0.005625,
+        "p95_ms": 0.0062173,
+        "p99_ms": null
+      },
+      "retrieval_verification": {
+        "n": 20,
+        "p50_ms": 8.3e-05,
+        "p95_ms": 8.4e-05,
+        "p99_ms": null
+      },
+      "retrieval_ranking_hydration": {
+        "n": 20,
+        "p50_ms": 0.003708,
+        "p95_ms": 0.004125,
+        "p99_ms": null
+      },
+      "retrieval_total": {
+        "n": 20,
+        "p50_ms": 0.049104,
+        "p95_ms": 0.05569375,
+        "p99_ms": null
+      },
+      "db_start_per_sample": {
+        "n": 20,
+        "p50_ms": 0.6771455,
+        "p95_ms": 0.78404375,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 20,
+        "p50_ms": 0.057375499999999996,
+        "p95_ms": 0.06487175000000002,
+        "p99_ms": null
+      },
+      "db_save_checkpoint_per_sample": {
+        "n": 20,
+        "p50_ms": 0.6044579999999999,
+        "p95_ms": 0.6923395999999999,
+        "p99_ms": null
+      },
+      "profile_and_plan_per_sample": {
+        "n": 20,
+        "p50_ms": 0.0308125,
+        "p95_ms": 0.03375835,
+        "p99_ms": null
+      },
+      "partition_prepare_per_sample": {
+        "n": 20,
+        "p50_ms": 0.0028955,
+        "p95_ms": 0.0033423000000000003,
+        "p99_ms": null
+      },
+      "encode_query_per_sample": {
+        "n": 20,
+        "p50_ms": 0.007958,
+        "p95_ms": 0.00925835,
+        "p99_ms": null
+      },
+      "action_inference_per_sample": {
+        "n": 20,
+        "p50_ms": 169.550042,
+        "p95_ms": 174.29505415,
+        "p99_ms": null
+      },
+      "db_finish_per_sample": {
+        "n": 20,
+        "p50_ms": 1.0796035000000002,
+        "p95_ms": 1.1847812500000003,
+        "p99_ms": null
+      }
+    },
+    "warm_protected": {
+      "wall_ms": {
+        "n": 20,
+        "p50_ms": 176.10731199999998,
+        "p95_ms": 178.01146045,
+        "p99_ms": null
+      },
+      "retrieval_partition": {
+        "n": 20,
+        "p50_ms": 0.0074795,
+        "p95_ms": 0.00904375,
+        "p99_ms": null
+      },
+      "retrieval_index_build": {
+        "n": 20,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": null
+      },
+      "retrieval_index_acquire": {
+        "n": 20,
+        "p50_ms": 0.0007915,
+        "p95_ms": 0.00095805,
+        "p99_ms": null
+      },
+      "retrieval_embedding": {
+        "n": 20,
+        "p50_ms": 0.013146,
+        "p95_ms": 0.015366349999999999,
+        "p99_ms": null
+      },
+      "retrieval_index": {
+        "n": 20,
+        "p50_ms": 0.018667,
+        "p95_ms": 0.021245800000000002,
+        "p99_ms": null
+      },
+      "retrieval_authorization": {
+        "n": 20,
+        "p50_ms": 0.005458,
+        "p95_ms": 0.00625415,
+        "p99_ms": null
+      },
+      "retrieval_verification": {
+        "n": 20,
+        "p50_ms": 0.000667,
+        "p95_ms": 0.00075,
+        "p99_ms": null
+      },
+      "retrieval_ranking_hydration": {
+        "n": 20,
+        "p50_ms": 0.0036455000000000003,
+        "p95_ms": 0.0049673,
+        "p99_ms": null
+      },
+      "retrieval_total": {
+        "n": 20,
+        "p50_ms": 0.0500625,
+        "p95_ms": 0.0583202,
+        "p99_ms": null
+      },
+      "db_start_per_sample": {
+        "n": 20,
+        "p50_ms": 0.6864585000000001,
+        "p95_ms": 0.7568705500000001,
+        "p99_ms": null
+      },
+      "json_serialize_per_sample": {
+        "n": 20,
+        "p50_ms": 0.056396999999999996,
+        "p95_ms": 0.06685055000000001,
+        "p99_ms": null
+      },
+      "db_save_checkpoint_per_sample": {
+        "n": 20,
+        "p50_ms": 0.6034585,
+        "p95_ms": 0.7151205500000002,
+        "p99_ms": null
+      },
+      "profile_and_plan_per_sample": {
+        "n": 20,
+        "p50_ms": 0.0268125,
+        "p95_ms": 0.0342625,
+        "p99_ms": null
+      },
+      "partition_prepare_per_sample": {
+        "n": 20,
+        "p50_ms": 0.0029375,
+        "p95_ms": 0.0039378500000000006,
+        "p99_ms": null
+      },
+      "encode_query_per_sample": {
+        "n": 20,
+        "p50_ms": 0.0079375,
+        "p95_ms": 0.008785450000000002,
+        "p99_ms": null
+      },
+      "action_inference_per_sample": {
+        "n": 20,
+        "p50_ms": 173.5560835,
+        "p95_ms": 175.76615655,
+        "p99_ms": null
+      },
+      "db_finish_per_sample": {
+        "n": 20,
+        "p50_ms": 1.0765835,
+        "p95_ms": 1.19655035,
+        "p99_ms": null
+      }
+    },
+    "warm_retrieval_only": {
+      "wall_ms": {
+        "n": 1000,
+        "p50_ms": 0.015958,
+        "p95_ms": 0.021923249999999995,
+        "p99_ms": 0.032417669999999996
+      },
+      "partition_prepare_per_sample": {
+        "n": 1000,
+        "p50_ms": 0.000708,
+        "p95_ms": 0.001083,
+        "p99_ms": 0.0016258299999999991
+      },
+      "encode_query_per_sample": {
+        "n": 1000,
+        "p50_ms": 0.000791,
+        "p95_ms": 0.001125,
+        "p99_ms": 0.0015838299999999992
+      },
+      "json_serialize_per_sample": {
+        "n": 1000,
+        "p50_ms": 0.002209,
+        "p95_ms": 0.0034160500000000003,
+        "p99_ms": 0.00508301
+      }
+    }
+  }
+}

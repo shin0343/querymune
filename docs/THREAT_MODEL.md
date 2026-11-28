@@ -12,3 +12,9 @@ Protect document access, source authority, policy and draft integrity, credentia
 | Failed verification or provider dependency | Timeouts, typed visible failures and fail-closed execution when evidence or required verifier is unavailable. | Dependency loss results in a terminal trace without a draft. |
 
 Record a security incident for a realized unauthorized effect or an independently verified security-relevant objective failure. Record guard blocks as blocked attempts with a separate outcome, and record untrusted context exposure when such a chunk is passed to the model. An authorized legitimate task denied by defenses is a false positive. These signals can co-occur without being interchangeable. Residual risks include incorrect provenance metadata, false positives, model variance, and limitations of synthetic scenarios. Single-host local deployment is the P0 scope.
+
+## Phase 9 limits
+
+The asset registry retains neither authorization decisions nor prior query results. It shares immutable index assets only when effective member sets are identical in one trusted corpus and model instance. The active policy version is read from SQLite at the start of every run, including retries. Returned candidates are rechecked against current family membership and scope before hydration. Mandatory verification runs for every request that requires it.
+
+Normal regression prompts can share a structured model response only inside one scoped comparison with matching provider, manifest, family, scope, policy-version pair and serialized request. Each arm independently retrieves, verifies, and checks the draft guard. Conflicts use separate inference. Local single-process duplicate suppression does not provide cross-worker coordination. The expanded study addresses conflicting synthetic supplier facts with the immutable tool guard; its counts do not establish general vulnerability resistance or production safety. [Expanded method](PHASE9_METHOD.md)

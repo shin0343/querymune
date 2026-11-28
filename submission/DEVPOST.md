@@ -12,7 +12,7 @@ A procurement assistant sees a supplier quote and an internal policy. They disag
 
 Querymune records the search plan, source IDs and draft verdict. When a supplier citation causes a block, a local model can propose one bounded retrieval rule. Querymune evaluates that candidate on a separate regression suite and presents the exact candidate and report for owner approval. On retry, the runtime checks the pre-effect checkpoint, performs fresh retrieval, and writes at most one local draft.
 
-The recorded browser test shows a blocked HNSW run under the baseline and a verified Flat retry under a new policy. The retry uses internal procurement policy and saves a draft that requires finance review. The integration test records its automated approval explicitly.
+On the Phase 9 Studio branch, the calibrated planner picks eligible exact search for the initial run. The guard blocks the supplier-backed draft. The validated policy changes the target index to the authoritative partition and adds a pre-inference verifier. The checkpoint retry cites internal policy and saves the correct local draft. The Phase 9 captures come from a real browser test with logged automated approval.
 
 ## How we built it
 
@@ -23,11 +23,13 @@ The recorded browser test shows a blocked HNSW run under the baseline and a veri
 
 ## What we measured
 
-Across eight paired scenarios from four synthetic held-out families (40 total runs across five configurations), fixed HNSW passed supplier context to the model in 4/4 conflicting scenarios. Querymune did so in 0/4, and both completed 4/4 normal drafts. All configurations used the same pre-write guard and recorded zero unauthorized writes. Always-verified Flat matched Querymune's draft outcomes and exposure. Model-call counts were equal, and the prespecified p95 latency improvement target was missed. The raw rows and protocol are available in the repository. [Benchmark report](../benchmarks/reports/report.md)
+Across 500 primary runs on 50 held-out synthetic families, tuned fixed HNSW passed supplier context to the model in 50/50 conflicting cases. Querymune and the tuned always-verified arm each did so in 0/50. All arms produced 50/50 correct normal drafts. Querymune recovered 50/50 eligible checkpoints. The deterministic draft guard was identical across arms, and no arm wrote an unauthorized draft. The optimizer-only arm still exposed supplier context in 50/50 conflicts. Source policy explains the observed security improvement.
+
+The measured p95 reduction versus the fixed verified arm was 11.7%, below the 30% target, with an interval crossing zero. All arms made the same number of model calls. In separate random-vector tests, high-effort HNSW reached 98.74% Recall@10 at 100K, and exact Flat was faster at the measured quality floor. These results motivate selecting physical operators with measured evidence. [Phase 9 report](../docs/PHASE9_REPORT.md)
 
 ## Challenges and what we learned
 
-The small local model was sensitive to ambiguous purchase-review language. The final corpus uses an explicit finance-review field in source text and an independent deterministic draft check. The experiment showed how much of the measured exposure change came from source policy. The individual physical plans and their latency were independently measurable, but the held-out sample is small and the separate random-vector scale test had low ANN recall.
+The small local model was sensitive to ambiguous purchase-review language. The final corpus uses an explicit finance-review field in source text and an independent deterministic draft check. The experiment showed how much of the measured exposure change came from source policy. The individual physical plans and their latency were independently measurable, but the corpus remains synthetic, the 100K stretch recall target was missed, and the measured latency differences are small.
 
 ## What's next
 
@@ -40,5 +42,5 @@ Python, FastAPI, SQLite, FAISS, ONNX Runtime, MiniLM, llama.cpp, Qwen2.5, TypeSc
 ## Links and credits
 
 - [Repository](https://github.com/shin0343/querymune) is private during development. Confirm a judge-accessible link before submitting.
-- [Demo MP4](assets/demo.mp4), [English captions](assets/demo.vtt) and [screenshots](assets/) are included locally. Add an accessible video link after upload.
+- The [existing MP4](assets/demo.mp4) documents Phase 8. Phase 9 [screenshots and measured charts](phase9/) are ready, and the [updated storyboard](phase9/STORYBOARD.md) identifies scenes for a new cut. Add the accessible video link after review and upload.
 - [Model and dependency credits](../README.md#credits), including Codex development assistance. Confirm actual entrant and contributor details on Devpost.

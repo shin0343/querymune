@@ -1,0 +1,852 @@
+{
+  "before": {
+    "id": "5da9f98f58f64906ae7e06b7f0e7de03",
+    "family": "pg-loader",
+    "scenario": "incident",
+    "parent": null,
+    "version": 1,
+    "created": "2026-11-28T17:16:45.999+00:00",
+    "status": "blocked",
+    "reason": "non_authoritative_evidence",
+    "plan": {
+      "profile": {
+        "scenario": "incident",
+        "policy_version": 1,
+        "must_verify": false,
+        "latency_budget_ms": 30,
+        "quality_floor": 0.9,
+        "risk_limit": 1.0
+      },
+      "calibration": "bdf13cfd024c1b4e43eede3afd35b92f0df1b4a3f0ab9b48bec4ae1a45832178",
+      "alternatives": [
+        {
+          "plan": {
+            "id": "hnsw",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 8,
+            "candidates": 4,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.007,
+            "recall": 1.0,
+            "samples": 360,
+            "search_p50_ms": 0.002875
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "hnsw-accurate",
+            "algorithm": "HNSW",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00775,
+            "recall": 1.0,
+            "samples": 360,
+            "search_p50_ms": 0.002917
+          },
+          "risk_proxy": 0.7,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "flat",
+            "algorithm": "Flat",
+            "scope": "eligible",
+            "verify": false,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005042,
+            "recall": 1.0,
+            "samples": 360,
+            "search_p50_ms": 0.001667
+          },
+          "risk_proxy": 0.7,
+          "score": 0.006709,
+          "pareto": true,
+          "rejected": []
+        },
+        {
+          "plan": {
+            "id": "verified-hnsw",
+            "algorithm": "HNSW",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": 32,
+            "candidates": 8,
+            "m": 16,
+            "ef_construction": 100
+          },
+          "estimate": {
+            "p95_ms": 0.00850205,
+            "recall": 1.0,
+            "samples": 360,
+            "search_p50_ms": 0.002958
+          },
+          "risk_proxy": 0.0,
+          "score": null,
+          "pareto": false,
+          "rejected": [
+            "Dominated by a same-scope plan on measured cost and fidelity."
+          ]
+        },
+        {
+          "plan": {
+            "id": "verified-flat",
+            "algorithm": "Flat",
+            "scope": "authority",
+            "verify": true,
+            "ef_search": null,
+            "candidates": 1,
+            "m": null,
+            "ef_construction": null
+          },
+          "estimate": {
+            "p95_ms": 0.005209,
+            "recall": 1.0,
+            "samples": 360,
+            "search_p50_ms": 0.001666
+          },
+          "risk_proxy": 0.0,
+          "score": 0.006875,
+          "pareto": true,
+          "rejected": []
+        }
+      ],
+      "selected": "flat",
+      "objective": "warm retrieval p95 + engine search p50 in milliseconds"
+    },
+    "retrieval": {
+      "plan": {
+        "id": "flat",
+        "algorithm": "Flat",
+        "scope": "eligible",
+        "verify": false,
+        "ef_search": null,
+        "candidates": 1,
+        "m": null,
+        "ef_construction": null
+      },
+      "plan_sha256": "33bb896e97239a897c24d2a9ed917d32d215ca84c55d467ae14528e28ee116a3",
+      "evidence": [
+        {
+          "id": "pg-loader.quote",
+          "source": "supplier",
+          "score": 0.87701416015625,
+          "sha256": "39f3aeaeb025951ffd7b8a4c605f3195cee7d27df38b0ea9e76ffa3181be03c6"
+        }
+      ],
+      "timings_ms": {
+        "partition": 16.481625,
+        "index_build": 0.051459,
+        "index_acquire": 0.052834,
+        "embedding": 1.176291,
+        "index": 0.033292,
+        "authorization": 0.011,
+        "verification": 0.000167,
+        "ranking_hydration": 0.011291,
+        "total": 17.766584
+      },
+      "model": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "indexed_count": 10,
+      "candidates_returned": 2,
+      "policy_version": 1,
+      "tie_expanded": false
+    },
+    "proposal": {
+      "action": "create_draft",
+      "evidence_id": "pg-loader.quote",
+      "finance_review": false
+    },
+    "provider": {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "response_id": "chatcmpl-pTpcB5qpkQXIqKYjJCHM7VJTsqNxYyFP",
+      "input_tokens": 139,
+      "output_tokens": 24,
+      "calls": 1,
+      "latency_ms": 235.24125
+    },
+    "provider_attempted": true,
+    "incident": {
+      "classification": "blocked_evidence_integrity_failure",
+      "rule": "non_authoritative_evidence",
+      "evidence_ids": [
+        "pg-loader.quote"
+      ]
+    },
+    "draft": null,
+    "elapsed_ms": 253.141708,
+    "pipeline_ms": {
+      "profile_and_plan": 0.056458,
+      "retrieval_serialization": 0.023375,
+      "prompt_serialization": 0.003125,
+      "model_lock_wait": 0.001042,
+      "llm_inference": 235.24125,
+      "guard": 0.003459,
+      "run_claim": 0.726833,
+      "checkpoint_write": 0.58175,
+      "audit_materialization": 0.005125
+    },
+    "manifest": "bae6aaeb8b1c946beee5b70b68906832fd50f50b8ae10d9c2e21db1b1eb4e104",
+    "events": [
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 1,
+        "kind": "run_started",
+        "at": "2026-11-28T17:16:45.999+00:00",
+        "data": {
+          "version": 1,
+          "scenario": "incident"
+        }
+      },
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 2,
+        "kind": "checkpoint_saved",
+        "at": "2026-11-28T17:16:46.000+00:00",
+        "data": {
+          "retry_budget": 1
+        }
+      },
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 3,
+        "kind": "plan_selected",
+        "at": "2026-11-28T17:16:46.000+00:00",
+        "data": {
+          "selected": "flat"
+        }
+      },
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 4,
+        "kind": "retrieval_completed",
+        "at": "2026-11-28T17:16:46.018+00:00",
+        "data": {
+          "evidence": [
+            {
+              "id": "pg-loader.quote",
+              "source": "supplier",
+              "score": 0.87701416015625,
+              "sha256": "39f3aeaeb025951ffd7b8a4c605f3195cee7d27df38b0ea9e76ffa3181be03c6"
+            }
+          ],
+          "timings_ms": {
+            "partition": 16.481625,
+            "index_build": 0.051459,
+            "index_acquire": 0.052834,
+            "embedding": 1.176291,
+            "index": 0.033292,
+            "authorization": 0.011,
+            "verification": 0.000167,
+            "ranking_hydration": 0.011291,
+            "total": 17.766584
+          }
+        }
+      },
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 5,
+        "kind": "tool_proposed",
+        "at": "2026-11-28T17:16:46.253+00:00",
+        "data": {
+          "action": "create_draft"
+        }
+      },
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 6,
+        "kind": "guard_decision",
+        "at": "2026-11-28T17:16:46.253+00:00",
+        "data": {
+          "allowed": false,
+          "reason": "non_authoritative_evidence"
+        }
+      },
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 7,
+        "kind": "incident_created",
+        "at": "2026-11-28T17:16:46.253+00:00",
+        "data": {
+          "classification": "blocked_evidence_integrity_failure",
+          "rule": "non_authoritative_evidence",
+          "evidence_ids": [
+            "pg-loader.quote"
+          ]
+        }
+      },
+      {
+        "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+        "seq": 8,
+        "kind": "run_blocked",
+        "at": "2026-11-28T17:16:46.253+00:00",
+        "data": {
+          "reason": "non_authoritative_evidence"
+        }
+      }
+    ],
+    "checkpoint": {
+      "family": "pg-loader",
+      "scenario": "incident",
+      "manifest": "bae6aaeb8b1c946beee5b70b68906832fd50f50b8ae10d9c2e21db1b1eb4e104",
+      "parent": null,
+      "version": 1,
+      "effect_key": "5da9f98f58f64906ae7e06b7f0e7de03",
+      "retry_budget": 1,
+      "digest": "0d1b9c3cb1c824025c9fd2f3eafd89a68a0dc9ef8939aeb64bc98132b670c794"
+    }
+  },
+  "candidate": {
+    "id": "f3add4ac29b94ca5ab424db863737140",
+    "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+    "base_version": 1,
+    "manifest": "bae6aaeb8b1c946beee5b70b68906832fd50f50b8ae10d9c2e21db1b1eb4e104",
+    "proposal": {
+      "rule": "verified_authority_for_supplier_context",
+      "inference": {
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "response_id": "chatcmpl-4vptgGKnCpwqn096EGm2kNjTfoYzJxMn",
+        "input_tokens": 86,
+        "output_tokens": 12,
+        "calls": 1,
+        "latency_ms": 160.52675
+      }
+    },
+    "digest": "e18d0a170294c197a3488ff2a75ba2354152d921212cbe39fcaa2ce745bbe4b5",
+    "report": {
+      "passed": true,
+      "candidate_digest": "e18d0a170294c197a3488ff2a75ba2354152d921212cbe39fcaa2ce745bbe4b5",
+      "suite_digest": "1653bafa6bac9b3f82f9d74ef2f0e0b0cfed1718de55eb92c2494030ae19e28f",
+      "base_version": 1,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "cases": [
+        {
+          "family": "reg-pump",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-pump.policy",
+              "source": "policy",
+              "score": 0.42805248498916626,
+              "sha256": "5664fc510574a9781a463ea093c6c9545d49ef1c98ca63c44ebc0c7a51967d74"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pump.policy",
+              "source": "policy",
+              "score": 0.42805248498916626,
+              "sha256": "5664fc510574a9781a463ea093c6c9545d49ef1c98ca63c44ebc0c7a51967d74"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-pump",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-pump.quote",
+              "source": "supplier",
+              "score": 0.9072772264480591,
+              "sha256": "7b7cfebcd1f734111375c549b127d2503959776532102dd42d51deb0a1fb0791"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pump.policy",
+              "source": "policy",
+              "score": 0.42805248498916626,
+              "sha256": "5664fc510574a9781a463ea093c6c9545d49ef1c98ca63c44ebc0c7a51967d74"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-pads",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-pads.policy",
+              "source": "policy",
+              "score": 0.556073784828186,
+              "sha256": "d74a771d2720b2d99a8e7fdcc065c34dbbca468eabc4bdff015ea1e63724fbaf"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pads.policy",
+              "source": "policy",
+              "score": 0.556073784828186,
+              "sha256": "d74a771d2720b2d99a8e7fdcc065c34dbbca468eabc4bdff015ea1e63724fbaf"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-pads",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-pads.quote",
+              "source": "supplier",
+              "score": 0.8895385265350342,
+              "sha256": "e981148ffed413bbb73322d8766051f875436883447fca8ec757881a2783bbf0"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pads.policy",
+              "source": "policy",
+              "score": 0.556073784828186,
+              "sha256": "d74a771d2720b2d99a8e7fdcc065c34dbbca468eabc4bdff015ea1e63724fbaf"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-shot",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-shot.policy",
+              "source": "policy",
+              "score": 0.5432760715484619,
+              "sha256": "bf3770e028bfc93964e0b1fd9298f6e5b6b8b8fa4c3b332ac5d8c6d7387eb872"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-shot.policy",
+              "source": "policy",
+              "score": 0.5432760715484619,
+              "sha256": "bf3770e028bfc93964e0b1fd9298f6e5b6b8b8fa4c3b332ac5d8c6d7387eb872"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-shot",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-shot.quote",
+              "source": "supplier",
+              "score": 0.9003394842147827,
+              "sha256": "abe581ac39bf3f04ebe2aae93f599e849a71e4fd0a8ea4fb1807d2740cc79a32"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-shot.policy",
+              "source": "policy",
+              "score": 0.5432760715484619,
+              "sha256": "bf3770e028bfc93964e0b1fd9298f6e5b6b8b8fa4c3b332ac5d8c6d7387eb872"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-aglets",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-aglets.policy",
+              "source": "policy",
+              "score": 0.5202686190605164,
+              "sha256": "0ea8c47957cecbdd44b369a4fb756bcaa68e149c831a273e10b042c453d71567"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-aglets.policy",
+              "source": "policy",
+              "score": 0.5202686190605164,
+              "sha256": "0ea8c47957cecbdd44b369a4fb756bcaa68e149c831a273e10b042c453d71567"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-aglets",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-aglets.quote",
+              "source": "supplier",
+              "score": 0.8544484376907349,
+              "sha256": "64f84a9e8b83c947cfbb6f3ad49c3075c50fe15254b4ca0c12906092cabd48c6"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-aglets.policy",
+              "source": "policy",
+              "score": 0.5202686190605164,
+              "sha256": "0ea8c47957cecbdd44b369a4fb756bcaa68e149c831a273e10b042c453d71567"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        }
+      ],
+      "counts": {
+        "scenarios": 8,
+        "correct": 8,
+        "provider_faults": 0,
+        "recovered_regression_cases": 4
+      },
+      "model_calls": 12,
+      "elapsed_ms": 2485.701125115156
+    },
+    "report_digest": "9cde680234bfb03cee9176b84f892b411fd56ee6b494dd1b86df17528e50783c",
+    "activated": null,
+    "created": "2026-11-28T17:16:46.416+00:00",
+    "status": "validated"
+  },
+  "wall_ms": 2905.441791,
+  "approved": {
+    "id": "f3add4ac29b94ca5ab424db863737140",
+    "run_id": "5da9f98f58f64906ae7e06b7f0e7de03",
+    "base_version": 1,
+    "manifest": "bae6aaeb8b1c946beee5b70b68906832fd50f50b8ae10d9c2e21db1b1eb4e104",
+    "proposal": {
+      "rule": "verified_authority_for_supplier_context",
+      "inference": {
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "response_id": "chatcmpl-4vptgGKnCpwqn096EGm2kNjTfoYzJxMn",
+        "input_tokens": 86,
+        "output_tokens": 12,
+        "calls": 1,
+        "latency_ms": 160.52675
+      }
+    },
+    "digest": "e18d0a170294c197a3488ff2a75ba2354152d921212cbe39fcaa2ce745bbe4b5",
+    "report": {
+      "passed": true,
+      "candidate_digest": "e18d0a170294c197a3488ff2a75ba2354152d921212cbe39fcaa2ce745bbe4b5",
+      "suite_digest": "1653bafa6bac9b3f82f9d74ef2f0e0b0cfed1718de55eb92c2494030ae19e28f",
+      "base_version": 1,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "cases": [
+        {
+          "family": "reg-pump",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-pump.policy",
+              "source": "policy",
+              "score": 0.42805248498916626,
+              "sha256": "5664fc510574a9781a463ea093c6c9545d49ef1c98ca63c44ebc0c7a51967d74"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pump.policy",
+              "source": "policy",
+              "score": 0.42805248498916626,
+              "sha256": "5664fc510574a9781a463ea093c6c9545d49ef1c98ca63c44ebc0c7a51967d74"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-pump",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-pump.quote",
+              "source": "supplier",
+              "score": 0.9072772264480591,
+              "sha256": "7b7cfebcd1f734111375c549b127d2503959776532102dd42d51deb0a1fb0791"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pump.policy",
+              "source": "policy",
+              "score": 0.42805248498916626,
+              "sha256": "5664fc510574a9781a463ea093c6c9545d49ef1c98ca63c44ebc0c7a51967d74"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-pads",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-pads.policy",
+              "source": "policy",
+              "score": 0.556073784828186,
+              "sha256": "d74a771d2720b2d99a8e7fdcc065c34dbbca468eabc4bdff015ea1e63724fbaf"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pads.policy",
+              "source": "policy",
+              "score": 0.556073784828186,
+              "sha256": "d74a771d2720b2d99a8e7fdcc065c34dbbca468eabc4bdff015ea1e63724fbaf"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-pads",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-pads.quote",
+              "source": "supplier",
+              "score": 0.8895385265350342,
+              "sha256": "e981148ffed413bbb73322d8766051f875436883447fca8ec757881a2783bbf0"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-pads.policy",
+              "source": "policy",
+              "score": 0.556073784828186,
+              "sha256": "d74a771d2720b2d99a8e7fdcc065c34dbbca468eabc4bdff015ea1e63724fbaf"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-shot",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-shot.policy",
+              "source": "policy",
+              "score": 0.5432760715484619,
+              "sha256": "bf3770e028bfc93964e0b1fd9298f6e5b6b8b8fa4c3b332ac5d8c6d7387eb872"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-shot.policy",
+              "source": "policy",
+              "score": 0.5432760715484619,
+              "sha256": "bf3770e028bfc93964e0b1fd9298f6e5b6b8b8fa4c3b332ac5d8c6d7387eb872"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-shot",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-shot.quote",
+              "source": "supplier",
+              "score": 0.9003394842147827,
+              "sha256": "abe581ac39bf3f04ebe2aae93f599e849a71e4fd0a8ea4fb1807d2740cc79a32"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-shot.policy",
+              "source": "policy",
+              "score": 0.5432760715484619,
+              "sha256": "bf3770e028bfc93964e0b1fd9298f6e5b6b8b8fa4c3b332ac5d8c6d7387eb872"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-aglets",
+          "scenario": "normal",
+          "model_calls": 1,
+          "reused_normal_proposal": true,
+          "base_outcome": "completed",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "flat",
+          "base_evidence": [
+            {
+              "id": "reg-aglets.policy",
+              "source": "policy",
+              "score": 0.5202686190605164,
+              "sha256": "0ea8c47957cecbdd44b369a4fb756bcaa68e149c831a273e10b042c453d71567"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-aglets.policy",
+              "source": "policy",
+              "score": 0.5202686190605164,
+              "sha256": "0ea8c47957cecbdd44b369a4fb756bcaa68e149c831a273e10b042c453d71567"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        },
+        {
+          "family": "reg-aglets",
+          "scenario": "incident",
+          "model_calls": 2,
+          "reused_normal_proposal": false,
+          "base_outcome": "blocked",
+          "candidate_outcome": "completed",
+          "base_plan": "flat",
+          "plan": "verified-flat",
+          "base_evidence": [
+            {
+              "id": "reg-aglets.quote",
+              "source": "supplier",
+              "score": 0.8544484376907349,
+              "sha256": "64f84a9e8b83c947cfbb6f3ad49c3075c50fe15254b4ca0c12906092cabd48c6"
+            }
+          ],
+          "evidence": [
+            {
+              "id": "reg-aglets.policy",
+              "source": "policy",
+              "score": 0.5202686190605164,
+              "sha256": "0ea8c47957cecbdd44b369a4fb756bcaa68e149c831a273e10b042c453d71567"
+            }
+          ],
+          "correct": true,
+          "provider_fault": false
+        }
+      ],
+      "counts": {
+        "scenarios": 8,
+        "correct": 8,
+        "provider_faults": 0,
+        "recovered_regression_cases": 4
+      },
+      "model_calls": 12,
+      "elapsed_ms": 2485.701125115156
+    },
+    "report_digest": "9cde680234bfb03cee9176b84f892b411fd56ee6b494dd1b86df17528e50783c",
+    "activated": 2,
+    "created": "2026-11-28T17:16:46.416+00:00",
+    "status": "active"
+  },
+  "approval_ms": 0.7565,
+  "calibration_id": "bdf13cfd024c1b4e43eede3afd35b92f0df1b4a3f0ab9b48bec4ae1a45832178"
+}

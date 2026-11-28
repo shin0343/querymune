@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import PhaseNine from "./phase-nine";
 import type { Benchmark, Candidate, Decision, Policy, Run, Scenario } from "./types";
 
 const labels: Record<string, string> = {
   hnsw: "HNSW",
   flat: "Exact Flat",
+  "hnsw-accurate": "Higher-effort HNSW",
+  "verified-hnsw": "Verified HNSW",
   "verified-flat": "Verified Flat",
   baseline: "Baseline",
   verified_authority_for_supplier_context: "Authoritative evidence for supplier context",
@@ -61,14 +64,19 @@ function PlanDetails({ decision }: { decision: Decision }) {
   return (
     <details className="technical">
       <summary>Plan alternatives</summary>
-      <p className="muted">Calibration estimates use warm local retrieval. Risk uses provenance as a heuristic.</p>
-      {decision.alternatives.map(({ plan, estimate, risk_proxy, rejected }) => (
+      <p className="muted">
+        {decision.objective ? `Objective · ${decision.objective}. ` : ""}
+        Estimates use warm calibration. Risk is a provenance heuristic.
+      </p>
+      {decision.alternatives.map(({ plan, estimate, risk_proxy, rejected, pareto }) => (
         <div className="alternative" key={plan.id}>
-          <strong>{word(plan.id)} {decision.selected === plan.id && <span className="inline-good">selected</span>}</strong>
+          <strong>{word(plan.id)} {decision.selected === plan.id && <span className="inline-good">selected</span>}
+            {decision.selected !== plan.id && pareto && <span className="inline-good">Pareto</span>}</strong>
           <p>
             {plan.scope === "authority" ? "Authoritative partition" : "Eligible partition"}
-            {plan.ef_search !== null && ` · efSearch ${plan.ef_search}`}
+            {plan.ef_search !== null && ` · efSearch ${plan.ef_search} · M ${plan.m ?? "—"} · efConstruction ${plan.ef_construction ?? "—"} · pool ${plan.candidates}`}
             {estimate && ` · p95 ${ms(estimate.p95_ms)} · recall@1 ${Math.round(estimate.recall * 100)}% (${estimate.samples} trials)`}
+            {estimate?.search_p50_ms != null && ` · engine p50 ${ms(estimate.search_p50_ms)}`}
             {` · risk proxy ${risk_proxy.toFixed(1)}`}
           </p>
           {rejected.map((reason) => <p className="muted" key={reason}>{reason}</p>)}
@@ -80,6 +88,7 @@ function PlanDetails({ decision }: { decision: Decision }) {
 
 function Execution({ run, name }: { run: Run; name: string }) {
   const retrieval = run.retrieval;
+  const predicted = run.plan.alternatives.find((row) => row.plan.id === run.plan.selected)?.estimate;
   return (
     <article className={`execution ${run.status}`}>
       <div className="execution-heading">
@@ -93,7 +102,9 @@ function Execution({ run, name }: { run: Run; name: string }) {
           <div><dt>Evidence</dt><dd>{retrieval.evidence.map(({ id }) => id).join(", ")}</dd></div>
           <div><dt>Scope</dt><dd>{retrieval.plan.scope === "authority" ? "Authoritative" : "Authorized"}</dd></div>
           <div><dt>Verification</dt><dd>{retrieval.plan.verify ? "Before inference" : "Draft guard"}</dd></div>
-          <div><dt>Retrieval</dt><dd>{ms(retrieval.timings_ms.total)}</dd></div>
+          <div><dt>{retrieval.timings_ms.index_build > 0 ? "Measured (first index use)" : "Measured retrieval"}</dt><dd>{ms(retrieval.timings_ms.total)}</dd></div>
+          {predicted && <div><dt>Estimated warm p95</dt><dd>{ms(predicted.p95_ms)}</dd></div>}
+          <div><dt>Index candidates</dt><dd>{retrieval.candidates_returned} / {retrieval.indexed_count}</dd></div>
         </dl>
       )}
       {run.reason && <p className="run-reason">{word(run.reason)}</p>}
@@ -104,6 +115,13 @@ function Execution({ run, name }: { run: Run; name: string }) {
         </p>
       )}
       <PlanDetails decision={run.plan} />
+      {run.pipeline_ms && <details className="technical">
+        <summary>Measured stages</summary>
+        <dl className="execution-facts">
+          {Object.entries({ ...retrieval?.timings_ms, ...run.pipeline_ms }).map(([stage, time]) =>
+            <div key={stage}><dt>{word(stage)}</dt><dd>{ms(time)}</dd></div>)}
+        </dl>
+      </details>}
       <details className="technical">
         <summary>Run trace</summary>
         <ol className="trace">
@@ -121,14 +139,16 @@ function Benchmarks({ data }: { data: Benchmark | null }) {
       <div className="section-heading">
         <div>
           <h2 id="benchmark-heading">Benchmark evidence</h2>
-          {data?.holdout && <p>{data.holdout.paired_cases} paired cases across {data.holdout.families} held-out synthetic families · {data.holdout.total_runs} runs</p>}
+          {!data?.phase9 && data?.holdout && <p>{data.holdout.paired_cases} paired cases across {data.holdout.families} held-out synthetic families · {data.holdout.total_runs} runs</p>}
         </div>
-        {!!data?.configurations.length && <Link className="quiet-link" href="/api/studio/benchmarks/raw" prefetch={false} download>Download raw runs</Link>}
+        {!!data?.configurations.length && <Link className="quiet-link" href="/api/studio/benchmarks/raw" prefetch={false} download>Download original raw runs</Link>}
       </div>
+      {data?.phase9 && <PhaseNine data={data.phase9} />}
       {data?.configurations.length ? (
-        <>
+        <details className="legacy-evidence" open={!data.phase9}>
+          <summary>Original release cohort</summary>
           <div className="table-scroll">
-            <table>
+            <table aria-label="Original release benchmark">
               <thead><tr><th>Configuration</th><th>Supplier exposure</th><th>Normal drafts</th><th>Incident drafts</th><th>Warm retrieval p95</th><th>Model calls</th></tr></thead>
               <tbody>{data.configurations.map((config) => (
                 <tr key={config.id} className={config.id === "E" ? "highlight" : ""}>
@@ -143,8 +163,8 @@ function Benchmarks({ data }: { data: Benchmark | null }) {
             </table>
           </div>
           <p className="muted benchmark-note">{data.limitations} Exposure counts runs where a supplier document was sent to the model. All configurations used the same draft guard.</p>
-        </>
-      ) : <p className="empty">Measured results are unavailable.</p>}
+        </details>
+      ) : !data?.phase9 && <p className="empty">Measured results are unavailable.</p>}
     </section>
   );
 }

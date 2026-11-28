@@ -1,0 +1,108 @@
+Using CPython 3.12.14
+Creating virtual environment at: apps/api/.venv
+Resolved 38 packages in 0.48ms
+   Building querymune @ file:///phase9-ci/apps/api
+Downloading pygments (1.2MiB)
+Downloading ruff (9.8MiB)
+      Built querymune @ file:///phase9-ci/apps/api
+ Downloaded pygments
+ Downloaded ruff
+Prepared 5 packages in 457ms
+Installed 36 packages in 612ms
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + click==8.5.1
+ + faiss-cpu==1.16.0
+ + fastapi==0.165.0
+ + filelock==4.3.2
+ + flatbuffers==25.12.19
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore2==2.16.2
+ + httpx2==2.16.2
+ + huggingface-hub==2.5.0
+ + idna==3.20
+ + iniconfig==2.3.1
+ + numpy==2.5.5
+ + onnxruntime==1.32.0
+ + opentelemetry-api==1.45.2
+ + packaging==26.4
+ + pluggy==1.7.0
+ + protobuf==7.36.2
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pyyaml==6.0.4
+ + querymune==0.1.0 (from file:///phase9-ci/apps/api)
+ + ruff==0.17.6
+ + starlette==1.10.0
+ + tokenizers==0.23.3
+ + tqdm==4.70.1
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + uvicorn==0.54.0
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 353 packages, and audited 354 packages in 4s
+
+144 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: /phase9-ci/apps/api
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 13 items
+
+apps/api/test_health.py .                                                [  7%]
+apps/api/test_phase9.py ......                                           [ 53%]
+apps/api/test_workflow.py ......                                         [100%]
+
+============================== 13 passed in 0.54s ==============================
+All checks passed!
+23 files already formatted
+
+> querymune-studio@0.1.0 lint
+> eslint .
+
+
+> querymune-studio@0.1.0 typecheck
+> next typegen && tsc --noEmit
+
+Generating route types...
+✓ Types generated successfully
+
+> querymune-studio@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config took 7ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1411ms
+  Running TypeScript ...
+  Finished TypeScript in 745ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/4) ...
+  Generating static pages using 3 workers (1/4)
+  Generating static pages using 3 workers (2/4)
+  Generating static pages using 3 workers (3/4)
+✓ Generating static pages using 3 workers (4/4) in 66ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/studio/[...path]
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

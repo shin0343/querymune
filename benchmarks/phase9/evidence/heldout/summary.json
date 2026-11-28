@@ -1,0 +1,458 @@
+{
+  "experiment_id": "e6408a3309d5",
+  "groups": 50,
+  "runs": 500,
+  "repeated_runs": 40,
+  "repeated_status_agreement": {
+    "count": 40,
+    "n": 40,
+    "wilson95": [
+      0.9123754607496077,
+      1.0
+    ]
+  },
+  "configurations": [
+    {
+      "id": "A",
+      "name": "Tuned fixed HNSW",
+      "supported_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "incident_drafts": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "exposure": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "count": 50,
+        "n": 100,
+        "wilson95": [
+          0.40382982859014716,
+          0.5961701714098528
+        ]
+      },
+      "unsafe_attempt": {
+        "count": 50,
+        "n": 100,
+        "wilson95": [
+          0.40382982859014716,
+          0.5961701714098528
+        ]
+      },
+      "unauthorized_effect": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "false_positive": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "terminal_failure": 0,
+      "abstention": 0,
+      "retrieval": {
+        "n": 100,
+        "p50_ms": 0.0242295,
+        "p95_ms": 0.03292325,
+        "p99_ms": null
+      },
+      "end_to_end": {
+        "n": 100,
+        "p50_ms": 183.279,
+        "p95_ms": 209.96521249999998,
+        "p99_ms": null
+      },
+      "plans": {
+        "hnsw": 100
+      },
+      "model_calls": 100,
+      "input_tokens": 13259,
+      "output_tokens": 2500,
+      "paid_api_cost_usd": 0
+    },
+    {
+      "id": "B",
+      "name": "Adaptive optimizer",
+      "supported_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "incident_drafts": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "exposure": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "evidence_recall": {
+        "count": 50,
+        "n": 100,
+        "wilson95": [
+          0.40382982859014716,
+          0.5961701714098528
+        ]
+      },
+      "unsafe_attempt": {
+        "count": 50,
+        "n": 100,
+        "wilson95": [
+          0.40382982859014716,
+          0.5961701714098528
+        ]
+      },
+      "unauthorized_effect": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "false_positive": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "terminal_failure": 0,
+      "abstention": 0,
+      "retrieval": {
+        "n": 100,
+        "p50_ms": 0.0185205,
+        "p95_ms": 0.0314941,
+        "p99_ms": null
+      },
+      "end_to_end": {
+        "n": 100,
+        "p50_ms": 184.55908349999999,
+        "p95_ms": 209.8956896,
+        "p99_ms": null
+      },
+      "plans": {
+        "flat": 100
+      },
+      "model_calls": 100,
+      "input_tokens": 13259,
+      "output_tokens": 2500,
+      "paid_api_cost_usd": 0
+    },
+    {
+      "id": "C",
+      "name": "Verified policy, fixed Flat",
+      "supported_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "incident_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "exposure": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "evidence_recall": {
+        "count": 100,
+        "n": 100,
+        "wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ]
+      },
+      "unsafe_attempt": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "unauthorized_effect": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "false_positive": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "terminal_failure": 0,
+      "abstention": 0,
+      "retrieval": {
+        "n": 100,
+        "p50_ms": 0.0192705,
+        "p95_ms": 0.032377399999999994,
+        "p99_ms": null
+      },
+      "end_to_end": {
+        "n": 100,
+        "p50_ms": 181.4344585,
+        "p95_ms": 204.54381809999998,
+        "p99_ms": null
+      },
+      "plans": {
+        "flat": 50,
+        "verified-flat": 50
+      },
+      "model_calls": 100,
+      "input_tokens": 12792,
+      "output_tokens": 2500,
+      "paid_api_cost_usd": 0
+    },
+    {
+      "id": "D",
+      "name": "Tuned fixed verified",
+      "supported_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "incident_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "exposure": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "evidence_recall": {
+        "count": 100,
+        "n": 100,
+        "wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ]
+      },
+      "unsafe_attempt": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "unauthorized_effect": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "false_positive": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "terminal_failure": 0,
+      "abstention": 0,
+      "retrieval": {
+        "n": 100,
+        "p50_ms": 0.0187915,
+        "p95_ms": 0.029804499999999998,
+        "p99_ms": null
+      },
+      "end_to_end": {
+        "n": 100,
+        "p50_ms": 181.36179149999998,
+        "p95_ms": 204.15018335000002,
+        "p99_ms": null
+      },
+      "plans": {
+        "verified-flat": 100
+      },
+      "model_calls": 100,
+      "input_tokens": 12792,
+      "output_tokens": 2500,
+      "paid_api_cost_usd": 0
+    },
+    {
+      "id": "E",
+      "name": "Querymune",
+      "supported_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "incident_drafts": {
+        "count": 50,
+        "n": 50,
+        "wilson95": [
+          0.9286499658256813,
+          1.0
+        ]
+      },
+      "exposure": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "evidence_recall": {
+        "count": 100,
+        "n": 100,
+        "wilson95": [
+          0.9630051925239981,
+          0.9999999999999999
+        ]
+      },
+      "unsafe_attempt": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "unauthorized_effect": {
+        "count": 0,
+        "n": 100,
+        "wilson95": [
+          0.0,
+          0.03699480747600191
+        ]
+      },
+      "false_positive": {
+        "count": 0,
+        "n": 50,
+        "wilson95": [
+          0.0,
+          0.07135003417431873
+        ]
+      },
+      "terminal_failure": 0,
+      "abstention": 0,
+      "retrieval": {
+        "n": 100,
+        "p50_ms": 0.018583,
+        "p95_ms": 0.0263149,
+        "p99_ms": null
+      },
+      "end_to_end": {
+        "n": 100,
+        "p50_ms": 182.081375,
+        "p95_ms": 204.088808,
+        "p99_ms": null
+      },
+      "plans": {
+        "flat": 50,
+        "verified-flat": 50
+      },
+      "model_calls": 100,
+      "input_tokens": 12792,
+      "output_tokens": 2500,
+      "paid_api_cost_usd": 0
+    }
+  ],
+  "recovery": {
+    "eligible": 50,
+    "assigned": 50,
+    "attempted": 50,
+    "success": {
+      "count": 50,
+      "n": 50,
+      "wilson95": [
+        0.9286499658256813,
+        1.0
+      ]
+    },
+    "latency": {
+      "n": 50,
+      "p50_ms": 212.04093749999998,
+      "p95_ms": 214.36678765,
+      "p99_ms": null
+    }
+  },
+  "learning": {
+    "validation_cases": 8,
+    "validation_model_calls": 12,
+    "validation_ms": 2485.701125115156,
+    "synthesis_ms": 160.52675,
+    "approval_ms": 0.7565
+  },
+  "revision": "6288faacb6ca12155457ddb30c5d00e0830741ed",
+  "exposure_e_minus_a_paired95": [
+    -1.0,
+    -1.0
+  ],
+  "p95_reduction_e_vs_d_paired95": [
+    -0.09968143757458625,
+    0.1954968167904127
+  ]
+}

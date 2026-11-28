@@ -77,3 +77,41 @@ def test_all_plans_recheck_scope_even_if_assets_are_shared_concurrently():
     assert flat.hits[0].id == f"{family.id}.policy"
     with pytest.raises(ValueError, match="normalized"):
         Retrieval.checked_vectors(np.asarray([[2, 0]], dtype=np.float32), 1)
+
+
+def test_native_hnsw_receives_per_request_effort(monkeypatch):
+    import faiss
+
+    engine = Retrieval(ConstantEmbedder())
+    family = read_corpus().families[0]
+    observed = []
+    search = faiss.IndexHNSWFlat.search
+
+    def observe(index, vectors, k, *, params):
+        observed.append((k, params.efSearch))
+        return search(index, vectors, k, params=params)
+
+    monkeypatch.setattr(faiss.IndexHNSWFlat, "search", observe)
+    engine.search(family, "incident", ANN)
+    engine.search(family, "incident", ACCURATE)
+    engine.search(family, "incident", TRUSTED_ANN)
+    assert observed == [(4, 8), (8, 32), (8, 32)]
+
+
+def test_missing_calibration_cannot_satisfy_verified_scope():
+    selected, decision = decide(
+        QueryProfile("incident", 9, True),
+        {"incident": {ANN.id: Estimate(0.1, 1.0, 120, 0.01)}},
+        calibration_id="incomplete",
+    )
+    assert selected is None
+    assert all(entry["rejected"] for entry in decision["alternatives"])
+
+
+def test_repeated_candidate_rows_do_not_duplicate_hydration():
+    engine = Retrieval(ConstantEmbedder())
+    family = read_corpus().families[0]
+    partition = engine.prepare(family, "normal", "eligible")
+    partition.rows = (partition.rows[0], *partition.rows[:-1])
+    full = engine.search(family, "normal", EXACT, top_k=20)
+    assert len({hit.id for hit in full.hits}) == len(full.hits) == len(partition.rows) - 1

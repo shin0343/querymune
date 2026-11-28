@@ -1,0 +1,38 @@
+{
+  "branch": "perf/phase-9",
+  "stable_revision": "09243c2c0ee49278da05e30138f910861e484e6c",
+  "frozen_study_revision": "6288faacb6ca12155457ddb30c5d00e0830741ed",
+  "scope": "Local release candidate for owner review",
+  "hosted_ci": "BLOCKED: no remote push",
+  "phase9_video": "Storyboard and actual stills ready. No new MP4.",
+  "phase8_video": {
+    "file": "submission/assets/demo.mp4",
+    "sha256": "7f131cf2a3ff851edcde4d62c8f74d5a928306199afa82c1b8b47d95c971e5c9"
+  },
+  "files": {
+    "submission/phase9/RELEASE_NOTES.md": "50b4fa101fb27850a593a7f9d1af8a3b69b291c2c5e3e3292fdc1dc9583ca258",
+    "submission/phase9/STORYBOARD.md": "ed4bd30b465da837813938af884b325f03da9fbd3b8f05f59fa922c4a0513cf1",
+    "submission/phase9/TECHNICAL_SUMMARY.md": "640f8a18135d146b062ed26d988302bc4668c23eef960e6e78e39c56a4e23f54",
+    "submission/phase9/browser-run.json": "3c6a7f2865638f59e26d7ce25a950c2b4929d9522a3a4d810e730d15d10eb189",
+    "submission/phase9/recall-latency.png": "8063efca75471499040f8008785ad3ea23cc49a237f10f7fd46f3c793809edd8",
+    "submission/phase9/scalability.png": "e1dd88566c7dc446b00698c188b03368a7183c5689928e7c23dbdd6aa74fa9d4",
+    "submission/phase9/security-utility.png": "bd4e68ad09fc2da427819a6f81401f52754967fb864cb12442fa0aef58ec3437",
+    "submission/phase9/studio-approval.png": "73e95a97d08ba8d30082c96544187efc0a42658701ea38e97dcae7be2a267e73",
+    "submission/phase9/studio-benchmarks.png": "d8e9fe9d137f4e9528f20bc5d9b76fa22fd89dcc3788ace2d4b8ac30fc5c75d1",
+    "submission/phase9/studio-blocked.png": "02cd9b64481d67a7d5e8b709fc035bdf465c972a7c55dc45ad29f0ca46bec26f",
+    "submission/phase9/studio-mobile.png": "56f2d3c0bcb2dd90a1fc4d28ed8aa75c4e9779764de0767e85d16fc346f4bc1e",
+    "submission/phase9/studio-recovery.png": "a19f1b4d8e02f307beaa3972031c96af6edde1cb329335a8ea2cae7830b7cd44",
+    "submission/DEVPOST.md": "2129cee19c13785e88a51bee66afc6df7b02ef5015668b29fd5e648c26c74756",
+    "submission/DEMO_SCRIPT.md": "b38ded78247b955ce5c12f80c0ef1cf76eddf1961369226ff8aa63abc32a3186",
+    "docs/PHASE9_REPORT.md": "2f41870898947587b887cdfd245ee9ef5be6db2d6c21358a4f96012a537c56dd",
+    "docs/PHASE9_METHOD.md": "8d8a0df632a3b31a0d75d8288e393ab6f74e1d61bbb64652e935e68580397f21",
+    "benchmarks/phase9/evidence/heldout/freeze.json": "ebaa7916e5bbdd6d33b4fedbadd7ddccd6a3d9a1cfb70daa7cd5fb40c287183c",
+    "benchmarks/phase9/evidence/heldout/holdout.jsonl": "baae65a1bb8f8fbd10a8ed61f1f59bc0426ceac67959d7b4f16b5b84bcc00ecd",
+    "benchmarks/phase9/evidence/heldout/recovery.jsonl": "2dc5cac70d1d4607d660af625d64d45d345d93a3acfb30061e353fbe75d659fe",
+    "benchmarks/phase9/evidence/heldout/summary.json": "597ecf974a918056675f8e2b2fd3eb1401a9edfa39ab0d7642cd9c717b7cd804",
+    "benchmarks/phase9/evidence/ann-confirm-10000.json": "4b51dd06fe18685afd960be8310b7722c885ff8f1713121c975b20091d3cf5ec",
+    "benchmarks/phase9/evidence/ann-confirm-100000.json": "730148ae49b4206790964df18cb38cf1ad986ed37c9d905899d82bebf09a9754",
+    "benchmarks/phase9/evidence/studio.json": "9da1d6df1ca65460450e377a461acfb24991e5436201b5fc19d985eed83f9e85",
+    "benchmarks/phase9/evidence/linux-ci-parity.log": "56d6621028291bda5757d14ba1619f02c04e56e5665c6d44978a50920124c8db"
+  }
+}
