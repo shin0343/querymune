@@ -19,6 +19,11 @@ class Estimate:
     p95_ms: float
     recall: float
     samples: int
+    search_p50_ms: float | None = None
+
+
+def dominates(a: tuple, b: tuple) -> bool:
+    return a != b and all(x <= y for x, y in zip(a, b, strict=True))
 
 
 def decide(
@@ -33,12 +38,12 @@ def decide(
     variants = (fixed,) if fixed else PLANS
     for plan in variants:
         estimate = calibration.get(profile.scenario, {}).get(plan.id)
-        risk = 0.0 if plan.verify or profile.scenario == "normal" else 0.7
-        work = 4 if plan.verify else 1 if plan.algorithm == "HNSW" else 2
+        # Heuristic residual exposure, never a permission or a probability.
+        risk = 0.7 if profile.scenario == "incident" and plan.scope == "eligible" else 0.0
         reasons = []
         if profile.must_verify and (not plan.verify or plan.scope != "authority"):
             reasons.append("Active policy requires verified authoritative evidence.")
-        if estimate is None or estimate.samples < 10:
+        if estimate is None or estimate.samples < 10 or estimate.search_p50_ms is None:
             reasons.append("No supported calibration for this plan and corpus.")
         elif estimate.recall < profile.quality_floor:
             reasons.append("Observed same-scope recall is below the quality floor.")
@@ -46,24 +51,47 @@ def decide(
             reasons.append("Estimated warm p95 exceeds the latency budget.")
         if risk > profile.risk_limit:
             reasons.append("Provenance risk proxy exceeds the configured ceiling.")
-        score = None
-        if not reasons and estimate is not None:
-            score = estimate.p95_ms / 10 + work / 4 + risk * 0.15
-            feasible.append((score, plan.id, plan))
-        alternatives.append(
-            {
-                "plan": asdict(plan),
-                "estimate": asdict(estimate) if estimate else None,
-                "risk_proxy": risk,
-                "work_proxy": work,
-                "score": score,
-                "rejected": reasons,
-            }
+        entry = {
+            "plan": asdict(plan),
+            "estimate": asdict(estimate) if estimate else None,
+            "risk_proxy": risk,
+            "score": None,
+            "pareto": False,
+            "rejected": reasons,
+        }
+        if not reasons:
+            # Do not let a latency advantage trade away the provenance of different partitions.
+            objective = (estimate.p95_ms, estimate.search_p50_ms, 1.0 - estimate.recall)
+            feasible.append((plan, entry, objective))
+        alternatives.append(entry)
+    front = []
+    for plan, entry, values in feasible:
+        dominated = any(
+            other.scope == plan.scope and dominates(options, values)
+            for other, _, options in feasible
         )
-    selected = min(feasible)[-1] if feasible else None
+        if not dominated:
+            entry["pareto"] = True
+            entry["score"] = values[0] + values[1]
+            front.append((entry["score"], plan.id, plan))
+        else:
+            entry["rejected"].append(
+                "Dominated by a same-scope plan on measured cost and fidelity."
+            )
+    # Verification is activated by policy, while unverified operation uses its normal authorized
+    # corpus. An active policy must never be silently selected or widened by the cost model.
+    scoped = [
+        item
+        for item in front
+        if (item[2].scope == "authority") == profile.must_verify or fixed is not None
+    ]
+    if not scoped and not profile.must_verify and profile.risk_limit < 0.7:
+        scoped = front
+    selected = min(scoped)[-1] if scoped else None
     return selected, {
         "profile": asdict(profile),
         "calibration": calibration_id,
         "alternatives": alternatives,
         "selected": selected.id if selected else None,
+        "objective": "warm retrieval p95 + engine search p50 in milliseconds",
     }

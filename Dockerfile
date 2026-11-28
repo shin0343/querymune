@@ -21,5 +21,6 @@ RUN uv python install && uv sync --project apps/api --locked --no-dev \
     && npm --prefix apps/web run build
 COPY datasets ./datasets
 COPY benchmarks/reports ./benchmarks/reports
+COPY benchmarks/phase9/evidence/*.json ./benchmarks/phase9/evidence/
 EXPOSE 3000
 ENTRYPOINT ["./scripts/run-local.sh"]

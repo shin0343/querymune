@@ -1,0 +1,79 @@
+{
+  "estimates": {
+    "normal": {
+      "hnsw": {
+        "p95_ms": 0.0075207999999999985,
+        "search_p50_ms": 0.002875,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "hnsw-accurate": {
+        "p95_ms": 0.00787915,
+        "search_p50_ms": 0.002875,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "flat": {
+        "p95_ms": 0.0048771,
+        "search_p50_ms": 0.001625,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "verified-hnsw": {
+        "p95_ms": 0.009758349999999999,
+        "search_p50_ms": 0.002917,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "verified-flat": {
+        "p95_ms": 0.006014599999999999,
+        "search_p50_ms": 0.001584,
+        "recall": 1.0,
+        "samples": 120
+      }
+    },
+    "incident": {
+      "hnsw": {
+        "p95_ms": 0.0072583,
+        "search_p50_ms": 0.002917,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "hnsw-accurate": {
+        "p95_ms": 0.008167,
+        "search_p50_ms": 0.003,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "flat": {
+        "p95_ms": 0.005087199999999999,
+        "search_p50_ms": 0.001667,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "verified-hnsw": {
+        "p95_ms": 0.00829405,
+        "search_p50_ms": 0.002875,
+        "recall": 1.0,
+        "samples": 120
+      },
+      "verified-flat": {
+        "p95_ms": 0.0052583,
+        "search_p50_ms": 0.001584,
+        "recall": 1.0,
+        "samples": 120
+      }
+    }
+  },
+  "engine": "faiss-1.16.0",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "host": "macOS-26.7-arm64-arm-64bit",
+  "calibration_manifest": "de023c72f3a7b0790d6e978d33a0c08170715deb154ade615b280c3afc8166f2",
+  "baseline_plans": {
+    "A": "hnsw",
+    "D": "verified-flat"
+  },
+  "baseline_selection": "Minimum worst scenario warm p95 subject to same-scope recall >= 0.9",
+  "timing_condition": "60 warm timing repetitions per family, 5 warmups; one FAISS thread",
+  "id": "0aa33eae618204ece2bc5890709e4e8e6e70cc39b45f7583e81a028b7e01a271"
+}

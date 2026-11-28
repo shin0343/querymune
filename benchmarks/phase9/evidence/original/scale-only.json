@@ -1,0 +1,18 @@
+{
+  "label": "random normalized vectors only",
+  "seed": 221,
+  "vectors": 10000,
+  "dimensions": 384,
+  "queries": 30,
+  "host": "macOS-26.7-arm64-arm-64bit",
+  "indexes": {
+    "Flat": {
+      "build_ms": 0.9002499282360077,
+      "serialized_bytes": 15360045
+    },
+    "HNSW": {
+      "build_ms": 493.74333303421736,
+      "serialized_bytes": 16800442
+    }
+  }
+}

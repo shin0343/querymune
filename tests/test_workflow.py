@@ -8,9 +8,9 @@ from fastapi.testclient import TestClient
 from querymune.corpus import ROOT, digest, read_corpus
 from querymune.main import create_app
 from querymune.provider import Action, LocalProvider, ProviderError, Recommendation
-from querymune.retrieval import ANN, VERIFIED, Retrieval
+from querymune.retrieval import ANN, PLANS, VERIFIED, Retrieval
 from querymune.runtime import Runtime
-from querymune.store import VERIFIED_POLICY, StateError, Store
+from querymune.store import BASE_POLICY, VERIFIED_POLICY, StateError, Store
 
 KEY = {"x-querymune-key": "unit-test-owner"}
 
@@ -61,9 +61,16 @@ def runtime(tmp_path: Path):
     calibration = json.loads((ROOT / "benchmarks/reports/calibration.json").read_text())
     calibration.pop("id")
     calibration["embedding"] = TestEmbedder.name
-    for plans in calibration["estimates"].values():
-        for estimate in plans.values():
-            estimate.update(p95_ms=1.0, recall=1.0, samples=60)
+    for scenario in calibration["estimates"]:
+        calibration["estimates"][scenario] = {
+            plan.id: {
+                "p95_ms": (1 if plan in (ANN, VERIFIED) else 2),
+                "search_p50_ms": 0.5,
+                "recall": 1.0,
+                "samples": 60,
+            }
+            for plan in PLANS
+        }
     calibration["id"] = digest(calibration)
     path = tmp_path / "calibration.json"
     path.write_text(json.dumps(calibration))
@@ -216,3 +223,18 @@ def test_retrieval_rechecks_server_partition_before_hydration(runtime):
         runtime.retrieval.search(family, "incident", ANN)
     with pytest.raises(StateError, match="outside the authorized split"):
         runtime.run(next(f for f in runtime.corpus.families if f.split == "holdout"), "normal")
+
+
+def test_runtime_deduplicates_only_identical_validation_arm_prompts(runtime):
+    before = runtime.run(runtime.family("incident"), "incident")
+    proposal = runtime.synthesize(before["id"])
+    inputs = len(runtime.provider.inputs)
+    assert runtime.synthesize(before["id"])["id"] == proposal["id"]
+    assert len(runtime.provider.inputs) == inputs
+    candidate = runtime.validate(proposal["id"])
+    report = candidate["report"]
+    assert report["model_calls"] == 6
+    assert report["counts"]["correct"] == 4
+    for case in report["cases"]:
+        assert case["reused_normal_proposal"] == (case["scenario"] == "normal")
+    assert runtime.store.policies()[0]["rule"] == BASE_POLICY

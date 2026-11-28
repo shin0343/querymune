@@ -1,0 +1,29 @@
+{
+  "experiment_id": "e81509f527c2",
+  "claims": [
+    {
+      "id": "exposure-e-a",
+      "status": "measured",
+      "metric": "supplier exposure on incident cohort",
+      "querymune": [
+        0,
+        4
+      ],
+      "baseline_a": [
+        4,
+        4
+      ],
+      "evidence": "holdout.jsonl",
+      "limitations": "Four synthetic families. Warm timing is descriptive. One recovery demo."
+    },
+    {
+      "id": "physical-recovery",
+      "status": "measured",
+      "before_plan": "hnsw",
+      "after_plan": "verified-flat",
+      "after_status": "completed",
+      "evidence": "learning.json",
+      "limitations": "One recorded automated approval test."
+    }
+  ]
+}

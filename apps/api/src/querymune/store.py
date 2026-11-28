@@ -92,8 +92,10 @@ class Store:
         with self.connection(write=True) as db:
             policy = self.active(db)
             if policy["candidate"]:
-                candidate = self.get_candidate(policy["candidate"], db)
-                if candidate["manifest"] != manifest:
+                candidate = db.execute(
+                    "SELECT manifest FROM candidates WHERE id = ?", (policy["candidate"],)
+                ).fetchone()
+                if candidate is None or candidate["manifest"] != manifest:
                     raise StateError("The active policy is incompatible with this corpus.")
             if parent:
                 original = self.get_run(parent, db)
@@ -200,6 +202,11 @@ class Store:
                 ),
             )
             return self.get_candidate(candidate_id, db)
+
+    def candidate_for_run(self, run_id: str) -> dict | None:
+        with self.connection() as db:
+            row = db.execute("SELECT id FROM candidates WHERE run_id = ?", (run_id,)).fetchone()
+            return self.get_candidate(row["id"], db) if row else None
 
     def get_candidate(self, candidate_id: str, db: sqlite3.Connection | None = None) -> dict:
         if db is None:

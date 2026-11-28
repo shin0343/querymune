@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 ROOT = Path(__file__).resolve().parents[4]
-Split = Literal["development", "calibration", "regression", "holdout"]
+Split = Literal["development", "calibration", "policy_generation", "regression", "holdout"]
 Source = Literal["policy", "supplier", "restricted"]
 Scenario = Literal["normal", "incident"]
 

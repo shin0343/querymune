@@ -1,0 +1,48 @@
+{
+  "estimates": {
+    "normal": {
+      "hnsw": {
+        "p95_ms": 0.015977886505424976,
+        "recall": 1.0,
+        "samples": 60
+      },
+      "flat": {
+        "p95_ms": 0.01788991503417492,
+        "recall": 1.0,
+        "samples": 60
+      },
+      "verified-flat": {
+        "p95_ms": 0.018921191804111004,
+        "recall": 1.0,
+        "samples": 60
+      }
+    },
+    "incident": {
+      "hnsw": {
+        "p95_ms": 0.014593568630516529,
+        "recall": 1.0,
+        "samples": 60
+      },
+      "flat": {
+        "p95_ms": 0.019391207024455067,
+        "recall": 1.0,
+        "samples": 60
+      },
+      "verified-flat": {
+        "p95_ms": 0.019794097170233727,
+        "recall": 1.0,
+        "samples": 60
+      }
+    }
+  },
+  "engine": "faiss-1.16.0",
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "calibration_manifest": "de023c72f3a7b0790d6e978d33a0c08170715deb154ade615b280c3afc8166f2",
+  "host": "macOS-26.7-arm64-arm-64bit",
+  "model_load_ms": 39.87070778384805,
+  "peak_process_rss": 259588096,
+  "peak_process_rss_unit": "bytes",
+  "timing_condition": "one thread, cached query embedding, 5 warmups, 30 trials per family",
+  "recall_definition": "Top-1 agreement with exact search over the same eligible partition",
+  "id": "ef82d0326ca8755657f1e33c01eead182412983f5510c1b4f807ff84970d2ff3"
+}

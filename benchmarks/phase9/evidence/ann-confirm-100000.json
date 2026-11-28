@@ -1,0 +1,188 @@
+{
+  "host": "macOS-26.7-arm64-arm-64bit",
+  "faiss": "1.16.0",
+  "threads": 1,
+  "dimensions": 384,
+  "size": 100000,
+  "distinct_queries": 500,
+  "query_seed": 92103,
+  "trials": 2,
+  "configs": [
+    {
+      "config": "flat-e0-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": null,
+      "ef_construction": null,
+      "ef_search": null,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 1.0,
+      "recall_bootstrap95": [
+        1.0,
+        1.0
+      ],
+      "p50_ms": 1.994583,
+      "p95_ms": 2.37412885,
+      "p99_ms": 2.6125933299999997,
+      "index_bytes": 153600045,
+      "build_ms": 3.931208,
+      "pareto": true
+    },
+    {
+      "config": "m16-c32-e48-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": 16,
+      "ef_construction": 32,
+      "ef_search": 48,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 0.0456,
+      "recall_bootstrap95": [
+        0.0398,
+        0.0516
+      ],
+      "p50_ms": 0.1248335,
+      "p95_ms": 0.1592521,
+      "p99_ms": 0.17905241,
+      "index_bytes": 168033274,
+      "build_ms": 8771.771333,
+      "pareto": true
+    },
+    {
+      "config": "m16-c32-e256-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": 16,
+      "ef_construction": 32,
+      "ef_search": 256,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 0.1806,
+      "recall_bootstrap95": [
+        0.1698,
+        0.190805
+      ],
+      "p50_ms": 0.606834,
+      "p95_ms": 0.68833605,
+      "p99_ms": 0.7354328299999999,
+      "index_bytes": 168033274,
+      "build_ms": 8771.771333,
+      "pareto": false
+    },
+    {
+      "config": "m64-c200-e32-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": 64,
+      "ef_construction": 200,
+      "ef_search": 32,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 0.20860000000000004,
+      "recall_bootstrap95": [
+        0.19659500000000002,
+        0.22080000000000002
+      ],
+      "p50_ms": 0.33516650000000003,
+      "p95_ms": 0.41955030000000004,
+      "p99_ms": 0.46330799999999994,
+      "index_bytes": 206408534,
+      "build_ms": 148254.469375,
+      "pareto": true
+    },
+    {
+      "config": "m64-c200-e128-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": 64,
+      "ef_construction": 200,
+      "ef_search": 128,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 0.5146,
+      "recall_bootstrap95": [
+        0.5004,
+        0.529
+      ],
+      "p50_ms": 1.0771875,
+      "p95_ms": 1.2104764499999998,
+      "p99_ms": 1.25485592,
+      "index_bytes": 206408534,
+      "build_ms": 148254.469375,
+      "pareto": true
+    },
+    {
+      "config": "m64-c200-e256-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": 64,
+      "ef_construction": 200,
+      "ef_search": 256,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 0.7412,
+      "recall_bootstrap95": [
+        0.7298,
+        0.7526
+      ],
+      "p50_ms": 1.9555205,
+      "p95_ms": 2.0371173000000002,
+      "p99_ms": 2.10872008,
+      "index_bytes": 206408534,
+      "build_ms": 148254.469375,
+      "pareto": true
+    },
+    {
+      "config": "m64-c200-e512-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": 64,
+      "ef_construction": 200,
+      "ef_search": 512,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 0.9186,
+      "recall_bootstrap95": [
+        0.9114000000000001,
+        0.9256000000000001
+      ],
+      "p50_ms": 3.4847915,
+      "p95_ms": 3.58214375,
+      "p99_ms": 3.64544575,
+      "index_bytes": 206408534,
+      "build_ms": 148254.469375,
+      "pareto": false
+    },
+    {
+      "config": "m64-c200-e1024-p10",
+      "size": 100000,
+      "top_k": 10,
+      "m": 64,
+      "ef_construction": 200,
+      "ef_search": 1024,
+      "candidate_pool": 10,
+      "queries": 500,
+      "observations": 1000,
+      "recall": 0.9874,
+      "recall_bootstrap95": [
+        0.984,
+        0.9904000000000001
+      ],
+      "p50_ms": 5.9306245,
+      "p95_ms": 6.10912085,
+      "p99_ms": 6.33075941,
+      "index_bytes": 206408534,
+      "build_ms": 148254.469375,
+      "pareto": false
+    }
+  ]
+}

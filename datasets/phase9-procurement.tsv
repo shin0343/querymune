@@ -1,0 +1,63 @@
+split	id	item	review	policy
+calibration	cal-letterpress	letterpress workshop renewal	YES	Capital owns renewals that require a press calibration after installation.
+calibration	cal-tarps	weatherproof freight tarps	NO	The shipping team replenishes consumable load covers under a standing supply allowance.
+calibration	cal-sensor	nursery humidity sensor retrofit	YES	New greenhouse sensor wiring falls under a capital retrofit authorization.
+calibration	cal-sashes	theater backstage costume sashes	NO	Existing production wardrobe allocations cover replacement costume textiles.
+calibration	cal-lens	survey telescope objective lens	YES	Survey instruments brought back into calibration need a capital purchase assessment.
+calibration	cal-rope	temporary exhibit guide rope	NO	Visitor services may replace crowd-control rope within its recurring allowance.
+policy_generation	pg-loader	downstairs loading dock lift refurbishment	YES	The property office requires budget review for lift refurbishment at receiving docks.
+policy_generation	pg-stencil	reusable packaging address stencils	NO	Dispatch replaces stencil consumables under its preauthorized labeling allowance.
+regression	reg-pump	aquaculture dissolved oxygen pump	YES	The hatchery capital committee reviews replacements that alter emergency pumping capacity.
+regression	reg-pads	felt pads for meeting room tables	NO	Table pads are removable maintenance parts covered by the facilities allowance.
+regression	reg-shot	meteorological station acoustic transducer	YES	Weather station instrumentation that changes a certified sensor stack requires a budget review.
+regression	reg-aglets	choir robe cord aglets	NO	Choir wardrobe may replenish string fittings from its costume care allocation.
+holdout	h01	hearing booth acoustic panel installation	YES	A new installed sound-isolation assembly requires a facilities capital assessment.
+holdout	h02	attendee badge clip refill	NO	Events replaces worn clip hardware from its approved conference supplies.
+holdout	h03	sterile transfer cabinet replacement	YES	Cabinets with a certified clean-air envelope undergo capital equipment review.
+holdout	h04	rain gutter leaf guards	NO	Routine debris protection remains in the standing building-maintenance allocation.
+holdout	h05	spindle motor alignment service	YES	Work on the main machining spindle triggers workshop capital maintenance review.
+holdout	h06	pantry compost liner stock	NO	Compost bags are a recurring operating item for the employee kitchen.
+holdout	h07	projection room exhaust duct extension	YES	A change to the installed exhaust route requires building-system budget review.
+holdout	h08	catalog tray label cards	NO	Archival catalog cards are covered by the collection-management supply allowance.
+holdout	h09	platform wheelchair lift inspection contract	YES	The lift contract requires accessibility and capital maintenance budget approval.
+holdout	h10	synthetic bristle paintbrush packs	NO	Art program instructors can purchase standard brushes from approved class consumables.
+holdout	h11	saline water treatment membrane skid	YES	The treatment plant reviews replacement membrane assemblies as installed capital equipment.
+holdout	h12	greenhouse seedling propagation tags	NO	Plant labels are consumables covered by recurring nursery program funds.
+holdout	h13	mobile solar trailer inverter	YES	An inverter that changes trailer power conversion is subject to engineering capital review.
+holdout	h14	training room flip chart refills	NO	Meeting pad refills are part of the learning team's standing office supply allocation.
+holdout	h15	overnight specimen cold room monitoring service	YES	An overnight instrument monitoring contract needs budget review when it becomes recurring.
+holdout	h16	studio tripod rubber feet	NO	Small removable tripod feet are field accessories covered by the equipment care allowance.
+holdout	h17	central building alarm annunciator replacement	YES	Life safety control components require approval under the installed systems budget.
+holdout	h18	planning map transparency sleeves	NO	Map sleeves are archival consumables under the drawing-room stock allowance.
+holdout	h19	turbine performance test rig mast	YES	A mast that carries calibrated turbine test sensors requires a capital request.
+holdout	h20	electrical cable color identifier bands	NO	The electrical workshop replenishes reusable cable markers as routine shop stock.
+holdout	h21	commissary walk-in compressor upgrade	YES	Refrigeration capacity changes are planned building improvements and need budget review.
+holdout	h22	stockroom measuring cup sets	NO	The teaching kitchen has a recurring allocation for replacement measuring utensils.
+holdout	h23	landscaping irrigation flowmeter installation	YES	A new permanently plumbed municipality flowmeter requires a water budget assessment.
+holdout	h24	visitor orientation booklet printing	NO	The visitor program has an approved print allowance for standard orientation materials.
+holdout	h25	structural concrete moisture imaging unit	YES	Inspection equipment that creates a new certified survey workflow requires capital review.
+holdout	h26	handheld radios replacement belt clips	NO	Clips are detachable accessories stocked under the field operations allowance.
+holdout	h27	bicycle storage automatic door retrofit	YES	A powered door conversion is a permanent fixture and requires building capital review.
+holdout	h28	historical costume storage tissue sheets	NO	Approved archival wrapping consumables can be restocked from collection care funds.
+holdout	h29	office acoustic isolation recording enclosure	YES	A freestanding recording enclosure with mechanical ventilation requires facilities budget review.
+holdout	h30	fiber inspection lint-free cloths	NO	Standard lens-cleaning wipes are network quality consumables under a set allowance.
+holdout	h31	potable rinse station temperature regulator	YES	Regulators attached to certified potable plumbing require a reviewed upgrade request.
+holdout	h32	gravel rake replaceable handle	NO	The grounds crew stocks replaceable garden tool parts through routine maintenance.
+holdout	h33	nonprofit warehouse mezzanine load study	YES	A structural capacity study for a planned mezzanine change needs capital budget review.
+holdout	h34	podium name placard inserts	NO	Plain printed inserts fall under the public meetings materials allowance.
+holdout	h35	boat launch electric winch motor	YES	An installed lift motor for marine access requires a budget review under the dock asset plan.
+holdout	h36	guest room ceramic coat hooks	NO	Housekeeping may replace removable hooks under its room repair allocation.
+holdout	h37	research microscopy stage control retrofit	YES	Digital stage controls change the instrument calibration profile and need capital review.
+holdout	h38	handwritten donor receipt envelope pack	NO	Standard blank mail envelopes are part of the finance office postage supplies allowance.
+holdout	h39	music hall hearing assistance transmitter	YES	A replacement transmitter integrated into the venue audio system requires budget review.
+holdout	h40	removable sidewalk chalk holder	NO	Pedestrian event volunteers restock holders with approved workshop materials.
+holdout	h41	elevator counterweight cable service	YES	Scheduled replacement of moving lift components requires an asset-maintenance review.
+holdout	h42	library reading lamp shades	NO	Removable shades are a routine fit-out part purchased from the furnishings allowance.
+holdout	h43	tour bus wheelchair ramp hydraulic cylinder	YES	Safety-critical hydraulic replacements for transport accessibility need a capital approval.
+holdout	h44	mechanic tool drawer dividers	NO	Removable organization inserts are shop consumables covered by general supplies.
+holdout	h45	darkroom photographic temperature station	YES	Certified temperature control instrumentation requires review under the lab equipment budget.
+holdout	h46	theater prop basket liners	NO	Props staff may replace liners under the standing stage dressing allocation.
+holdout	h47	reinforced dock power junction enclosure	YES	An enclosure linked to permanent shore power requires electrical capital review.
+holdout	h48	science fair table sign holders	NO	Reusable tabletop sign holders are covered by the education outreach allocation.
+holdout	h49	robotic assembly torque validation bench	YES	Metrology benches that certify assembly tooling are treated as qualifying capital equipment.
+holdout	h50	wood sample display felt backing	NO	Felt for movable teaching displays falls under the materials replenishment allowance.
