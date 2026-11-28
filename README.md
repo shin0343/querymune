@@ -2,25 +2,49 @@
 
 **Adaptive Retrieval. Verified Defense.**
 
-Querymune is a security-aware retrieval project for AI agents. The first use case is a procurement assistant that prepares a local draft from synthetic policies and vendor documents. The planned workflow lets an operator validate and approve a retrieval policy after a document-driven failure, then inspect the changed physical search plan and retry from a pre-effect checkpoint.
+Querymune helps an operator recover from a draft that cites the wrong authority. It records the evidence, checks a narrower retrieval policy on separate cases, and shows the physical search plan that runs after approval.
 
-This repository is at Phase 0. It contains a runnable API and Studio shell. Studio reports live API connectivity. Retrieval, agent inference, policy evolution, and benchmarks are upcoming milestones.
+[Watch the recorded demo](submission/assets/demo.mp4) · [Judge quick guide](submission/JUDGE_GUIDE.md) · [Benchmark report](benchmarks/reports/report.md)
+
+![Recorded Querymune Studio showing the blocked HNSW run and successful verified Flat retry](submission/assets/recovery.png)
+
+In four held-out synthetic conflicts, fixed HNSW gave a supplier quote to the model four times and Querymune did so zero times. Both created four of four correct normal drafts. Always-verified Flat matched Querymune's draft and exposure outcomes. Model calls were equal and the latency target was missed. [Raw results and limitations](benchmarks/reports/report.md)
 
 ## Run locally
 
-Install Python 3.12, Node.js 24, npm, and [uv](https://docs.astral.sh/uv/). Run `make install`, then use two terminals from the repository root.
+Python 3.12, Node.js 24, npm and uv. The first setup downloads about 1.1 GB of hash-verified public model weights and a local runner. Model inference uses your machine.
 
 ```sh
-make api
+make install
+./scripts/setup-models.sh
+make build
+./scripts/run-local.sh
 ```
 
-```sh
-make web
+Open [Studio](http://127.0.0.1:3000). Run **Conflicting evidence** and inspect the guard decision. Propose and validate the candidate, approve the exact report, then select **Retry from checkpoint** to compare HNSW and verified Flat. Use **Normal request** to inspect an ordinary saved draft. If a prior session has an active rule, select **Restore baseline** to replay the incident.
+
+For Docker, browser verification, complete benchmark commands and fresh sessions, see the [development guide](docs/DEVELOPMENT.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Procurement request] --> B[Constrained FAISS planner]
+    B --> C[Authorized evidence]
+    C --> D[Local Qwen proposal]
+    D --> E{Deterministic draft guard}
+    E -->|Allowed| F[SQLite draft]
+    E -->|Held| G[Incident and pre-effect checkpoint]
+    G --> H[Typed candidate and regression]
+    H --> I[Owner approval]
+    I --> J[New policy version and retry]
+    J --> B
 ```
 
-Open [Studio](http://127.0.0.1:3000). The API liveness endpoint is [available locally](http://127.0.0.1:8000/api/v1/health). Run `make check` for tests, lint, type checking, and the production web build.
+MiniLM embeds synthetic text. FAISS runs HNSW and Flat over server-authorized partitions. Qwen returns a typed proposal. The guard independently checks the source and review field before a local write. A verified policy can require a narrower partition and verification before inference. Policy activation and one-retry effect tracking use SQLite transactions. The recorded video labels its automated test approval. [Design and threat model](docs/ARCHITECTURE.md) · [Verification ledger](docs/EVIDENCE_LEDGER.md)
 
-- [Product requirements and judging evidence](docs/PRD.md)
-- [Architecture](docs/ARCHITECTURE.md) and [threat model](docs/THREAT_MODEL.md)
-- [Experiment protocol](docs/BENCHMARK_PROTOCOL.md) and [evidence ledger](docs/EVIDENCE_LEDGER.md)
-- [Development guide](docs/DEVELOPMENT.md) and [phase status](docs/TASKS.md)
+This release is a single-owner local prototype. Evaluation uses four held-out synthetic families and a separate scale-only vector workload. There are no payment, messaging or order-placement effects. Approval and data are local to the workspace.
+
+## Credits
+
+Querymune's original source, corpus and Studio artwork are under [Apache-2.0](LICENSE). [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and the [Qwen model](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) use Apache-2.0. The model runner is [llama.cpp](https://github.com/ggml-org/llama.cpp). The narration uses [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) via [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx). The screenshots are from real local browser runs. OpenAI Codex assisted development and documentation.

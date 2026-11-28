@@ -1,0 +1,154 @@
+{
+  "project": "Querymune",
+  "version": "0.1.0",
+  "competition": {
+    "name": "SLAY HACKS 2026",
+    "deadline": "2026-12-07T14:00:00-08:00",
+    "rules": "https://slayy-hacks.devpost.com/rules",
+    "target_entry": "individual student",
+    "eligibility": "NEEDS_OWNER_ACTION",
+    "submitted": false,
+    "receipt": null
+  },
+  "source": {
+    "repository": "https://github.com/shin0343/querymune",
+    "branch": "main",
+    "access": "PRIVATE",
+    "anonymous_api_result": 404,
+    "judge_access": "NEEDS_OWNER_ACTION",
+    "code_revision": "9b568aa51466f111fce5ef5677d506531feaa5e2",
+    "frozen_evaluation_revision": "0acb46de807c01f8dd7d005107ff05e1b4ddf278"
+  },
+  "readiness": {
+    "prototype": "READY_LOCAL",
+    "description": "READY",
+    "screenshots_and_cover": "READY",
+    "video_file": "READY",
+    "video_public_link": "NEEDS_OWNER_ACTION",
+    "public_live_deployment": "NOT_APPLICABLE",
+    "form_and_submitted_receipt": "NEEDS_OWNER_ACTION"
+  },
+  "video": {
+    "asset": "submission/assets/demo.mp4",
+    "duration_seconds": 170.325,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1600,
+        "height": 1000
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio"
+      },
+      {
+        "codec_name": "mov_text",
+        "codec_type": "subtitle"
+      }
+    ],
+    "captions": "submission/assets/demo.vtt",
+    "narration": "Kokoro-82M synthetic English narration",
+    "recording": "Actual browser run with automated integration-test approval",
+    "external_url": null
+  },
+  "models_sha256": {
+    "minilm/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "minilm/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "qwen/model.gguf": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "files": {
+    "datasets/procurement.json": {
+      "sha256": "c03bd648a87b88135cab0d31cad24e73e4d99f205aab62765f135e2c58e2fc2f",
+      "bytes": 2988
+    },
+    "apps/api/uv.lock": {
+      "sha256": "268be6c936e24e82c5206f53e978674d648839d210b4ce50bbd487ee0edb7493",
+      "bytes": 57894
+    },
+    "apps/web/package-lock.json": {
+      "sha256": "3af2d4fbe76961b574b95be0f6dd87092071655e1169adf3be46a9c52c50580a",
+      "bytes": 213599
+    },
+    "benchmarks/reports/freeze.json": {
+      "sha256": "12d296b35d48caf885da5ddc05e8bb643151acc7e80f2a607682d7657575e82f",
+      "bytes": 1404
+    },
+    "benchmarks/reports/calibration.json": {
+      "sha256": "b12881c707e1bdf3ee31305b9a55dc8f095273c4d094728ba00bdb747b3ad5e1",
+      "bytes": 1377
+    },
+    "benchmarks/reports/holdout.jsonl": {
+      "sha256": "9f2485e1c26bc539cadba89159f3ef16fff186de645ff6a7dbd93f33c9e62a96",
+      "bytes": 65321
+    },
+    "benchmarks/reports/learning.json": {
+      "sha256": "f3469a9c3455aa965cd2894cd8efc07ce263f34dae2bb7841ca28fba303e67d4",
+      "bytes": 24900
+    },
+    "benchmarks/reports/summary.json": {
+      "sha256": "d86e3c851530e995d1de4b57dc4db2b8ccabe32d1a3582d8770bb660c25087ee",
+      "bytes": 6144
+    },
+    "benchmarks/reports/claims.json": {
+      "sha256": "0b7a89e749a1443a71f7656006334920541cc7aee017797f3233e68b81cde476",
+      "bytes": 685
+    },
+    "submission/DEVPOST.md": {
+      "sha256": "f0dcb4b42bb799b78b48de17f7ab2ca95c946d513aeb55b2319b9a7a12318305",
+      "bytes": 4218
+    },
+    "submission/JUDGE_GUIDE.md": {
+      "sha256": "6e64e0c8a69db10649f1e46127d926313e188590bdef08d519a05b3e6ecff644",
+      "bytes": 4234
+    },
+    "submission/MOCK_JUDGING.md": {
+      "sha256": "f88f04c8b290ae0532d4558beb8cf0313d5004e39b870169b7be8eb6f37c31c6",
+      "bytes": 2124
+    },
+    "submission/FINAL_CHECKLIST.md": {
+      "sha256": "a5807682538aec5d827c009f42da20a8f8cf1fd5d4bb710df6282ebc396b947a",
+      "bytes": 1662
+    },
+    "submission/assets/approval.png": {
+      "sha256": "cd9559b5fe8c6c350dffc6f57748b705a836d8a406c3f6c3053ebb9d828394ff",
+      "bytes": 114056
+    },
+    "submission/assets/benchmarks.png": {
+      "sha256": "ede8163200650a6b7ac382658a0e95c029dd4e2cf3d293c38ff35e54de5f7faa",
+      "bytes": 106930
+    },
+    "submission/assets/browser-run.json": {
+      "sha256": "9b151c860ace49135b09a4d43d64b3be1559dfe0f72da3f8b45a54dce9d91169",
+      "bytes": 24625
+    },
+    "submission/assets/cover.png": {
+      "sha256": "446ecc57cddfd3016264cae4151e83dbef15f8c9fce660abda10baafeba70ddd",
+      "bytes": 202398
+    },
+    "submission/assets/demo.mp4": {
+      "sha256": "7f131cf2a3ff851edcde4d62c8f74d5a928306199afa82c1b8b47d95c971e5c9",
+      "bytes": 3686518
+    },
+    "submission/assets/demo.vtt": {
+      "sha256": "a0cc4fcadbe84592c652db01b5ab92aed2be64df497bbce06837b9ae50f51464",
+      "bytes": 3442
+    },
+    "submission/assets/incident.png": {
+      "sha256": "53e6b07495b01b216db85449647f5221d2a8fe9727abba29300703bc694f74e4",
+      "bytes": 111443
+    },
+    "submission/assets/mobile.png": {
+      "sha256": "56f2d3c0bcb2dd90a1fc4d28ed8aa75c4e9779764de0767e85d16fc346f4bc1e",
+      "bytes": 61808
+    },
+    "submission/assets/plan.png": {
+      "sha256": "34ec9feb8ada807ad413aa8a7544abff076209c45d0ac61a311867f6078a3bae",
+      "bytes": 137807
+    },
+    "submission/assets/recovery.png": {
+      "sha256": "5f36fbbf0cd59e9cc4459451d1e64cfab062081e79863e0b41437fbdbb177ce2",
+      "bytes": 122097
+    }
+  }
+}

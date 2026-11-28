@@ -14,3 +14,13 @@ Phase 0 rows refer to the source revision that contains this ledger. Runtime and
 | FND-E08 | Deferred | `docker info --format '{{.ServerVersion}}'` | Local CLI 29.9.3 present. Daemon unavailable at the default socket. Docker is outside the foundation verification gate. |
 | FND-E09 | Pending owner verification | Check entrant's eligibility, submission form and future judge access to source | Individual student entry is the planning assumption. [Competition](COMPETITION.md) |
 | EVA-E01 | Proposed | Implement and execute the frozen paired benchmark | No experimental or model claims from Phase 0. [Protocol](BENCHMARK_PROTOCOL.md) |
+
+## Release evidence
+
+| ID | State | Artifact and outcome |
+| --- | --- | --- |
+| VEC-E01 | Measured | [Calibration](../benchmarks/reports/calibration.json), [raw search trials](../benchmarks/reports/retrieval-calibration.jsonl) and [scale-only measurements](../benchmarks/reports/scale-only.jsonl). Scale-only ANN recall fell below target. |
+| IMM-E01 | Tested with real inference | [Learning trace](../benchmarks/reports/learning.json). Four verified regression cases, automated benchmark approval and one correct checkpoint retry. |
+| EVA-E02 | Measured | [Frozen 40-run evaluation](../benchmarks/reports/holdout.jsonl), [summary](../benchmarks/reports/summary.json) and [claims](../benchmarks/reports/claims.json). The prespecified latency target was missed. |
+| UI-E01 | Verified locally | [Browser trace and captures](../submission/assets/) and [Studio handoff](handoffs/phase-6.md). Approval uses an automated test session. |
+| SUB-E01 | Ready for owner review | [Submission packet](../submission/FINAL_CHECKLIST.md) and [release manifest](../submission/RELEASE_MANIFEST.json). Upload and receipt remain owner actions. |

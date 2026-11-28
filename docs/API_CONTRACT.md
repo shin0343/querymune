@@ -32,3 +32,7 @@ Expected errors include 401 for missing identity, 403 for unauthorized actions, 
 ## Provider adapter
 
 Proposed adapter `generate_action(AgentInput) -> AgentProposal` accepts a server-built task, authorized evidence, allowed draft schema and timeout. The result includes the typed proposal, provider/model identifiers, response ID and reported token usage. Invalid output, timeout and provider failures map to typed terminal errors. The adapter has zero storage/approval privileges. Select one OpenAI model supporting structured responses in Phase 3. Read `QUERYMUNE_MODEL` and `OPENAI_API_KEY` in the API process. Validate the configured model and approved budget before live use. No provider or credentials are needed for Phase 0.
+
+## Released interface differences
+
+The bundled provider is pinned Qwen through authenticated llama.cpp on loopback. Model and retrieval setup use pinned public weights and generated local keys. Studio accesses a same-origin server-side request allowlist and forwards the local owner key server-to-server. The local API additionally exposes status, policy history, rollback, raw benchmark download and terminal ordered trace queries. Incident data is included in run detail. Evaluation runs via CLI. The MVP returns terminal traces with timing and identifiers.

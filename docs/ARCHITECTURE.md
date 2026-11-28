@@ -1,6 +1,6 @@
 # Architecture
 
-The Phase 0 implementation is a Next.js shell and a FastAPI liveness route. The architecture below is the target.
+The release uses Next.js Studio, a server-side same-origin proxy, FastAPI, SQLite and a loopback llama.cpp process. The data plane and control plane share one API service.
 
 ```mermaid
 flowchart LR

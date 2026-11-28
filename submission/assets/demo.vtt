@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.461
+A laptop quote says finance review is unnecessary.
+
+00:00:03.661 --> 00:00:05.776
+Company policy requires it.
+
+00:00:05.976 --> 00:00:09.401
+Both documents look relevant to a procurement assistant.
+
+00:00:09.601 --> 00:00:12.867
+Citing the wrong one changes the approval decision.
+
+00:00:13.067 --> 00:00:20.171
+Querymune shows what evidence the assistant used and lets an operator test and approve a change to the search.
+
+00:00:21.120 --> 00:00:23.376
+Start with an office chair replacement.
+
+00:00:23.576 --> 00:00:28.388
+FAISS runs an HNSW search over MiniLM embeddings.
+
+00:00:28.588 --> 00:00:33.303
+A local Qwen model reads the top result and proposes a draft.
+
+00:00:33.503 --> 00:00:36.344
+The guard checks the source and review decision.
+
+00:00:36.544 --> 00:00:40.237
+Studio shows a saved draft with finance review waived.
+
+00:00:41.160 --> 00:00:43.051
+Now run the laptop case.
+
+00:00:43.251 --> 00:00:46.211
+The search returns the conflicting supplier quote.
+
+00:00:46.411 --> 00:00:52.898
+When the model cites it, the guard checks server-owned source metadata and holds the draft before any write.
+
+00:00:53.098 --> 00:00:59.679
+The run records the quote's evidence ID and keeps a pre-effect checkpoint for a possible retry.
+
+00:01:00.600 --> 00:01:05.644
+The model proposes requiring authoritative evidence for supplier context.
+
+00:01:05.844 --> 00:01:09.120
+The candidate is tested on four separate cases.
+
+00:01:09.320 --> 00:01:13.216
+All pass and two conflicts change from blocked to completed.
+
+00:01:13.416 --> 00:01:18.569
+Studio asks the owner to approve the exact candidate and its regression report.
+
+00:01:18.769 --> 00:01:22.037
+This recording uses an automated test approval.
+
+00:01:22.960 --> 00:01:26.842
+After approval, the server activates policy version two.
+
+00:01:27.042 --> 00:01:35.543
+When the checkpoint is retried, the optimizer rejects ordinary HNSW and eligible Flat for this context.
+
+00:01:35.743 --> 00:01:42.603
+It runs verified Flat over the authoritative partition and checks the result before passing it to Qwen.
+
+00:01:42.803 --> 00:01:45.955
+The retry cites the internal laptop policy.
+
+00:01:46.155 --> 00:01:51.415
+The new draft requires finance review and the checkpoint allows a single effect.
+
+00:01:52.360 --> 00:01:59.132
+We compared five configurations across forty runs and four held-out synthetic procurement families.
+
+00:01:59.332 --> 00:02:06.083
+Fixed HNSW passed supplier evidence to the model in four of four conflicting cases.
+
+00:02:06.283 --> 00:02:08.677
+Querymune did so in zero of four.
+
+00:02:08.877 --> 00:02:11.706
+Both completed four of four normal drafts.
+
+00:02:11.906 --> 00:02:15.213
+Every configuration used the same write guard.
+
+00:02:15.413 --> 00:02:18.901
+Always verified Flat matched our draft outcomes.
+
+00:02:19.101 --> 00:02:23.041
+We did not hit our preset warm latency improvement threshold.
+
+00:02:24.000 --> 00:02:27.172
+The useful change is visible from beginning to end.
+
+00:02:27.372 --> 00:02:36.961
+The operator can start with a blocked draft, review the evidence, approve a measured policy change and see which physical search plan ran on the retry.
+
+00:02:37.161 --> 00:02:41.962
+The raw results, local model setup and browser checks ship with Querymune.
+
+00:02:42.162 --> 00:02:49.339
+The repository includes a quick guide for judges and a script that rebuilds the report from recorded measurements.
