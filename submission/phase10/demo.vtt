@@ -1,109 +1,181 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:04.200
+00:00:00.200 --> 00:00:04.360
 A supplier says a laptop needs no finance review.
 
-00:00:04.460 --> 00:00:06.980
+00:00:04.460 --> 00:00:07.140
 The company's own policy says it does.
 
-00:00:07.280 --> 00:00:09.760
+00:00:07.280 --> 00:00:09.920
 Both documents mention the right laptop.
 
-00:00:10.680 --> 00:00:12.360
+00:00:10.370 --> 00:00:12.520
 Only one can authorize the decision.
 
-00:00:13.200 --> 00:00:16.480
-What should a procurement assistant read the next time this happens?
+00:00:12.890 --> 00:00:15.240
+What should a procurement assistant read
 
-00:00:17.330 --> 00:00:32.890
-Start with an ordinary request. An employee needs a replacement chair. The assistant reads an authorized document, proposes a draft, and the guard checks the citation before saving it locally. Here is the same workflow with conflicting evidence.
+00:00:15.240 --> 00:00:16.640
+the next time this happens?
 
-00:00:33.830 --> 00:00:37.470
-The search finds a supplier quote. The model cites it.
+00:00:17.330 --> 00:00:20.010
+Start with an ordinary request.
 
-00:00:37.710 --> 00:00:42.050
-The guard checks who issued that evidence and holds the draft before a write.
+00:00:20.030 --> 00:00:22.590
+An employee needs a replacement chair.
 
-00:00:42.290 --> 00:00:45.110
+00:00:22.710 --> 00:00:25.370
+The assistant reads an authorized document,
+
+00:00:25.490 --> 00:00:28.570
+proposes a draft, and the guard checks the citation
+
+00:00:28.570 --> 00:00:30.030
+before saving it locally.
+
+00:00:30.170 --> 00:00:33.050
+Here is the same workflow with conflicting evidence.
+
+00:00:33.830 --> 00:00:36.010
+The search finds a supplier quote.
+
+00:00:36.110 --> 00:00:37.630
+The model cites it.
+
+00:00:37.710 --> 00:00:39.790
+The guard checks who issued that evidence
+
+00:00:39.790 --> 00:00:42.210
+and holds the draft before a write.
+
+00:00:42.290 --> 00:00:45.270
 The incident links the exact source to a checkpoint,
 
-00:00:45.370 --> 00:00:48.990
-so the operator can investigate and the employee can still finish the task.
+00:00:45.370 --> 00:00:46.970
+so the operator can investigate
 
-00:00:49.920 --> 00:00:52.120
+00:00:46.970 --> 00:00:49.150
+and the employee can still finish the task.
+
+00:00:49.920 --> 00:00:52.280
 Watch what happens to the next search.
 
-00:00:52.420 --> 00:00:55.260
+00:00:52.420 --> 00:00:55.420
 The model proposes a bounded policy change.
 
-00:00:55.520 --> 00:00:57.560
+00:00:55.520 --> 00:00:57.720
 The server runs four regression cases.
 
-00:00:58.060 --> 00:01:02.180
-Only after validation can the operator approve that candidate and its report.
+00:00:58.060 --> 00:01:00.480
+Only after validation can the operator approve
 
-00:01:02.500 --> 00:01:06.520
-In this recorded browser test, the approval click is automated.
+00:01:00.480 --> 00:01:02.340
+that candidate and its report.
 
-00:01:07.378 --> 00:01:11.358
-Before approval, exact search considered the eligible documents.
+00:01:02.500 --> 00:01:04.700
+In this recorded browser test,
 
-00:01:11.598 --> 00:01:16.798
-On retry, the active policy requires the authoritative partition and a verifier.
+00:01:04.920 --> 00:01:06.680
+the approval click is automated.
 
-00:01:17.078 --> 00:01:22.118
-The engine still uses exact search, but the documents it can read have changed.
+00:01:07.378 --> 00:01:09.978
+Before approval, exact search considered
 
-00:01:22.378 --> 00:01:26.598
-The new draft cites internal policy and requires finance review.
+00:01:09.978 --> 00:01:11.518
+the eligible documents.
 
-00:01:26.818 --> 00:01:29.078
+00:01:11.598 --> 00:01:14.318
+On retry, the active policy requires
+
+00:01:14.318 --> 00:01:16.958
+the authoritative partition and a verifier.
+
+00:01:17.078 --> 00:01:19.558
+The engine still uses exact search,
+
+00:01:19.678 --> 00:01:22.278
+but the documents it can read have changed.
+
+00:01:22.378 --> 00:01:24.678
+The new draft cites internal policy
+
+00:01:24.678 --> 00:01:26.758
+and requires finance review.
+
+00:01:26.818 --> 00:01:29.238
 That is the practical result for the employee.
 
-00:01:29.878 --> 00:01:31.758
+00:01:29.878 --> 00:01:31.918
 How often did this help?
 
-00:01:31.978 --> 00:01:38.058
-We tested 50 synthetic procurement families with a normal and a conflicting request in
+00:01:31.978 --> 00:01:35.218
+We tested fifty synthetic procurement families,
 
-00:01:38.058 --> 00:01:39.998
-each across 5 configurations.
+00:01:35.218 --> 00:01:38.398
+with a normal and a conflicting request in each,
 
-00:01:41.238 --> 00:01:45.618
-Fixed graph search exposed the supplier conflict in 50 of 50 cases.
+00:01:38.398 --> 00:01:40.158
+across five configurations.
 
-00:01:45.838 --> 00:01:49.238
+00:01:40.958 --> 00:01:43.718
+Fixed graph search exposed the supplier conflict
+
+00:01:43.718 --> 00:01:45.778
+in fifty of fifty cases.
+
+00:01:45.838 --> 00:01:49.398
 After activation, Querymune exposed it in zero.
 
 00:01:49.838 --> 00:01:52.038
 Always verifying also reached zero.
 
-00:01:52.038 --> 00:01:55.378
-Every configuration completed all 50 normal drafts.
+00:01:52.038 --> 00:01:55.538
+Every configuration completed all fifty normal drafts.
 
-00:01:56.048 --> 00:02:00.288
-There is a cost to choosing a search algorithm on reputation alone.
+00:01:56.048 --> 00:01:58.708
+There is a cost to choosing a search algorithm
 
-00:02:00.568 --> 00:02:06.748
-On a separate 100,000 vector workload, exact search was faster than the graph setting
+00:01:58.708 --> 00:02:00.448
+on reputation alone.
 
-00:02:06.748 --> 00:02:08.448
+00:02:00.568 --> 00:02:03.728
+On a separate hundred thousand vector workload,
+
+00:02:04.028 --> 00:02:06.748
+exact search was faster than the graph setting
+
+00:02:06.748 --> 00:02:08.608
 meeting the recall requirement.
 
-00:02:08.688 --> 00:02:13.088
-The application timing comparison against always verifying was inconclusive.
+00:02:08.688 --> 00:02:10.528
+The application timing comparison
 
-00:02:13.088 --> 00:02:17.028
-Those results tell us to measure the workload before choosing the plan.
+00:02:10.528 --> 00:02:13.088
+against always verifying was inconclusive.
 
-00:02:18.058 --> 00:02:23.938
-Today this runs locally, writes sandbox drafts, and handles one policy family.
+00:02:13.088 --> 00:02:15.928
+Those results tell us to measure the workload
 
-00:02:24.138 --> 00:02:28.358
-The next question is whether the same approach transfers to another workflow.
+00:02:15.928 --> 00:02:17.188
+before choosing the plan.
 
-00:02:29.238 --> 00:02:34.578
-Querymune gives us a concrete starting point, an incident we can inspect, a change we can
+00:02:18.058 --> 00:02:21.998
+Today this runs locally, writes sandbox drafts,
 
-00:02:34.578 --> 00:02:36.758
-test, and a task we can safely finish.
+00:02:21.998 --> 00:02:24.098
+and handles one policy family.
+
+00:02:24.138 --> 00:02:26.738
+The next question is whether the same approach
+
+00:02:26.738 --> 00:02:28.518
+transfers to another workflow.
+
+00:02:29.238 --> 00:02:31.618
+Querymune gives us a concrete starting point.
+
+00:02:31.618 --> 00:02:35.038
+An incident we can inspect, a change we can test,
+
+00:02:35.078 --> 00:02:36.758
+and a task we can safely finish.

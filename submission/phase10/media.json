@@ -8,18 +8,15 @@
     "streams": [
         {
             "codec_name": "h264",
-            "width": 1600,
-            "height": 900
+            "width": 1920,
+            "height": 1080
         },
         {
             "codec_name": "aac"
-        },
-        {
-            "codec_name": "mov_text"
         }
     ],
     "format": {
-        "duration": "157.441000",
-        "size": "3555250"
+        "duration": "157.458333",
+        "size": "9329225"
     }
 }

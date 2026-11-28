@@ -42,5 +42,5 @@ Python, FastAPI, SQLite, FAISS, ONNX Runtime, MiniLM, llama.cpp, Qwen2.5, TypeSc
 ## Links and credits
 
 - [Repository](https://github.com/shin0343/querymune) is private during development. Confirm a judge-accessible link before submitting.
-- [Final narrated demo](phase10/querymune-demo.mp4), [English captions](phase10/demo.vtt), [captured run IDs](phase10/browser-run.json) and [measured charts](phase9/). Local Qwen3-TTS uses the entrant’s authorized voice reference. Add the judge-accessible video link after upload.
+- [Final narrated demo](phase10/querymune-demo.mp4), [English captions](phase10/demo.vtt), [captured run IDs](phase10/browser-run.json) and [measured charts](phase9/). Local Qwen3-TTS uses the entrant’s authorized voice reference. The opening laptop illustration is AI-generated. Studio footage and reported measurements come from the local runs. Add the judge-accessible video link after upload.
 - [Model and dependency credits](../README.md#credits), including Codex development assistance. Confirm actual entrant and contributor details on Devpost.
