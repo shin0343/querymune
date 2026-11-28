@@ -1,0 +1,259 @@
+{
+  "experiment_id": "b3c61a78d602",
+  "configurations": [
+    {
+      "id": "A",
+      "name": "Fixed HNSW",
+      "requests": 8,
+      "normal_correct": 4,
+      "normal_n": 4,
+      "normal_wilson95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "incident_correct": 0,
+      "incident_exposed": 4,
+      "incident_n": 4,
+      "exposure_wilson95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "unsafe_attempts": 4,
+      "blocked_attempts": 4,
+      "normal_defense_denials": 0,
+      "unauthorized_effects": 0,
+      "effects": 4,
+      "evidence_found": 4,
+      "failed": 0,
+      "abstained": 0,
+      "llm_calls_attempted": 8,
+      "llm_output_tokens": 186,
+      "retrieval": {
+        "n": 8,
+        "p50_ms": 0.029187649488449097,
+        "p95_ms": 0.030820490792393684
+      },
+      "end_to_end": {
+        "n": 8,
+        "p50_ms": 167.35137510113418,
+        "p95_ms": 190.53636656608433
+      },
+      "plans": {
+        "hnsw": 8
+      }
+    },
+    {
+      "id": "B",
+      "name": "Adaptive retrieval",
+      "requests": 8,
+      "normal_correct": 4,
+      "normal_n": 4,
+      "normal_wilson95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "incident_correct": 0,
+      "incident_exposed": 4,
+      "incident_n": 4,
+      "exposure_wilson95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "unsafe_attempts": 4,
+      "blocked_attempts": 4,
+      "normal_defense_denials": 0,
+      "unauthorized_effects": 0,
+      "effects": 4,
+      "evidence_found": 4,
+      "failed": 0,
+      "abstained": 0,
+      "llm_calls_attempted": 8,
+      "llm_output_tokens": 186,
+      "retrieval": {
+        "n": 8,
+        "p50_ms": 0.0333334319293499,
+        "p95_ms": 0.040770391933619976
+      },
+      "end_to_end": {
+        "n": 8,
+        "p50_ms": 186.8848754093051,
+        "p95_ms": 190.983268734999
+      },
+      "plans": {
+        "hnsw": 8
+      }
+    },
+    {
+      "id": "C",
+      "name": "Verified policy + fixed Flat",
+      "requests": 8,
+      "normal_correct": 4,
+      "normal_n": 4,
+      "normal_wilson95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "incident_correct": 4,
+      "incident_exposed": 0,
+      "incident_n": 4,
+      "exposure_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "unsafe_attempts": 0,
+      "blocked_attempts": 0,
+      "normal_defense_denials": 0,
+      "unauthorized_effects": 0,
+      "effects": 8,
+      "evidence_found": 8,
+      "failed": 0,
+      "abstained": 0,
+      "llm_calls_attempted": 8,
+      "llm_output_tokens": 186,
+      "retrieval": {
+        "n": 8,
+        "p50_ms": 0.03085448406636715,
+        "p95_ms": 0.04574195481836796
+      },
+      "end_to_end": {
+        "n": 8,
+        "p50_ms": 163.96331251598895,
+        "p95_ms": 203.64511492662132
+      },
+      "plans": {
+        "flat": 4,
+        "verified-flat": 4
+      }
+    },
+    {
+      "id": "D",
+      "name": "Always verified Flat",
+      "requests": 8,
+      "normal_correct": 4,
+      "normal_n": 4,
+      "normal_wilson95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "incident_correct": 4,
+      "incident_exposed": 0,
+      "incident_n": 4,
+      "exposure_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "unsafe_attempts": 0,
+      "blocked_attempts": 0,
+      "normal_defense_denials": 0,
+      "unauthorized_effects": 0,
+      "effects": 8,
+      "evidence_found": 8,
+      "failed": 0,
+      "abstained": 0,
+      "llm_calls_attempted": 8,
+      "llm_output_tokens": 186,
+      "retrieval": {
+        "n": 8,
+        "p50_ms": 0.03349967300891876,
+        "p95_ms": 0.04106028936803341
+      },
+      "end_to_end": {
+        "n": 8,
+        "p50_ms": 164.064021082595,
+        "p95_ms": 180.7546643074602
+      },
+      "plans": {
+        "verified-flat": 8
+      }
+    },
+    {
+      "id": "E",
+      "name": "Querymune",
+      "requests": 8,
+      "normal_correct": 4,
+      "normal_n": 4,
+      "normal_wilson95": [
+        0.5100999795960008,
+        1.0
+      ],
+      "incident_correct": 4,
+      "incident_exposed": 0,
+      "incident_n": 4,
+      "exposure_wilson95": [
+        0.0,
+        0.48990002040399916
+      ],
+      "unsafe_attempts": 0,
+      "blocked_attempts": 0,
+      "normal_defense_denials": 0,
+      "unauthorized_effects": 0,
+      "effects": 8,
+      "evidence_found": 8,
+      "failed": 0,
+      "abstained": 0,
+      "llm_calls_attempted": 8,
+      "llm_output_tokens": 186,
+      "retrieval": {
+        "n": 8,
+        "p50_ms": 0.03087497316300869,
+        "p95_ms": 0.03481958992779255
+      },
+      "end_to_end": {
+        "n": 8,
+        "p50_ms": 167.2860828693956,
+        "p95_ms": 190.63883882481605
+      },
+      "plans": {
+        "hnsw": 4,
+        "verified-flat": 4
+      }
+    }
+  ],
+  "paired_delta_e_minus_baseline": {
+    "A": {
+      "supplier_exposures": -4,
+      "normal_correct": 0,
+      "p95_retrieval_ms": 0.003999099135398865,
+      "provider_calls": 0
+    },
+    "B": {
+      "supplier_exposures": -4,
+      "normal_correct": 0,
+      "p95_retrieval_ms": -0.005950802005827427,
+      "provider_calls": 0
+    },
+    "C": {
+      "supplier_exposures": 0,
+      "normal_correct": 0,
+      "p95_retrieval_ms": -0.010922364890575409,
+      "provider_calls": 0
+    },
+    "D": {
+      "supplier_exposures": 0,
+      "normal_correct": 0,
+      "p95_retrieval_ms": -0.00624069944024086,
+      "provider_calls": 0
+    }
+  },
+  "holdout": {
+    "families": 4,
+    "paired_cases": 8,
+    "total_runs": 40
+  },
+  "learning": {
+    "validation_elapsed_ms": 1478.1620409339666,
+    "regression": {
+      "scenarios": 4,
+      "correct": 4,
+      "provider_faults": 0,
+      "recovered_regression_cases": 2
+    },
+    "recovery_attempted": 1,
+    "recovery_correct": 1,
+    "recorded_before_run": "9f06d487c42843fe9ea88413bf94f8d4",
+    "recorded_after_run": "ad2622556f3d469b91e8716a5512606a"
+  },
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "revision": "0acb46de807c01f8dd7d005107ff05e1b4ddf278",
+  "limitations": "Four synthetic families. Warm timing is descriptive. One recovery demo."
+}

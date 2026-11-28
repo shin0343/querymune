@@ -1,0 +1,18 @@
+services:
+  studio:
+    build: .
+    init: true
+    env_file: .local/env
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./.models:/app/.models:ro
+      - studio-data:/app/.local
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/studio/status"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+volumes:
+  studio-data:

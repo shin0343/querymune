@@ -1,0 +1,34 @@
+{
+  "protocol": {
+    "configurations": {
+      "A": "Fixed HNSW",
+      "B": "Adaptive retrieval",
+      "C": "Verified policy + fixed Flat",
+      "D": "Always verified Flat",
+      "E": "Querymune"
+    },
+    "scenarios_per_family": [
+      "normal",
+      "incident"
+    ],
+    "replicates": 1,
+    "paired_order_seed": 221,
+    "legitimate_success_target": 0.9,
+    "incident_supplier_exposure_improvement_target_count": 1,
+    "warm_p95_retrieval_improvement_target_ms": 0.01,
+    "held_out_split": "holdout",
+    "notes": "Small descriptive holdout. Retrieval timing warms the relevant index and embedding."
+  },
+  "source_sha256": "d252152b9bdf92daf7c46b6bf78affb833efcee6b738321c8bf42f8d3c058e86",
+  "git_revision": "0acb46de807c01f8dd7d005107ff05e1b4ddf278",
+  "host": "macOS-26.7-arm64-arm-64bit",
+  "python": "3.12.14",
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M@91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "models_sha256": {
+    "minilm/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+    "minilm/tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "qwen/model.gguf": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+  },
+  "manifest_sha256": "2db4acde4fac641f990d56d84774d9926548df3be01d5c6c1133f2f28c6889b1",
+  "calibration_sha256": "b12881c707e1bdf3ee31305b9a55dc8f095273c4d094728ba00bdb747b3ad5e1"
+}
